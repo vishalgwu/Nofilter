@@ -22,18 +22,20 @@ const SET = [
 
 const args = process.argv.slice(2);
 const cast = args.includes('--cast');
+const duet = args.includes('--duet'); // two-voice exchanges: every character plays off its partner
 const positional = args.filter((a) => !a.startsWith('--'));
 const custom = positional[0];
 const rows = custom ? [['typed', custom, positional[1] || 'spicy']] : cast ? SET.slice(0, 4) : SET;
-const characters = cast ? ORDER : ['classic'];
+const characters = cast ? ORDER.filter((c) => !duet || c !== 'classic') : ['classic'];
 
 for (const [momentType, moment, level] of rows) {
   console.log(`\n=== [${level}] ${moment || '(' + momentType + ' detected)'}`);
   for (const character of characters) {
     const session = new Session(); // a fresh session per character so they do not borrow each other's callbacks
     const ctx = { momentType, moment, transcript: '', seconds: 9 };
-    const r = await writeRoast(ctx, level, session, undefined, character);
-    console.log(`\n  ${CHARACTERS[character].name}  (${r.type})`);
+    const r = await writeRoast(ctx, level, session, duet ? 'duet' : undefined, character);
+    const pair = r.partner ? ` + ${CHARACTERS[r.partner].name}` : '';
+    console.log(`\n  ${CHARACTERS[character].name}${pair}  (${r.type}${r.mode === 'duet' ? ', duet' : ''})`);
     r.candidates.forEach((c, i) => console.log(`   ${i === r.picked ? '>>' : '  '} ${c}  (${countWords(c)}w)`));
     console.log(`     ${r.llmMs}ms, ${r.pickedBy}`);
   }

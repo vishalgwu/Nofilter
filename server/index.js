@@ -10,7 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { WebSocketServer, WebSocket } from 'ws';
 import { writeRoast, defaultMode } from './roaster.js';
 import { startSpeech, getSpeech, warmSpeech, voiceName } from './speech.js';
-import { CHARACTERS, BY_MOMENT, publicCast, resolveCharacter } from './cast.js';
+import { CHARACTERS, BY_MOMENT, CHARACTER_IDS, partnerOf, publicCast, resolveCharacter } from './cast.js';
 import { ACCEPTED_TYPES, LEVELS, MODES, SessionStore, countWords, resolveType } from './humor.js';
 import { isAuthorized, accessCookie, codeMatches, RateLimiter } from './guard.js';
 
@@ -109,12 +109,15 @@ async function handleRoast(req, res) {
   session.lastCharacter = character;
   const r = await writeRoast(ctx, level, session, mode, character);
   const id = randomUUID();
-  startSpeech(id, r.text, character); // the voice starts NOW, in parallel with this response travelling to the browser
+  startSpeech(id, r.segments); // the voice starts NOW, in parallel with this response travelling to the browser
   const c = CHARACTERS[character];
+  const who = (cid) => ({ id: cid, name: CHARACTERS[cid].name, icon: CHARACTERS[cid].icon, hue: CHARACTERS[cid].hue });
   json(res, 200, {
     id, roast: r.text, level, momentType, type: r.type, mode: r.mode, words: countWords(r.text),
-    character: { id: character, name: c.name, icon: c.icon, hue: c.hue }, voice: voiceName(character),
-    candidates: r.candidates, picked: r.picked, pickedBy: r.pickedBy,
+    character: who(character), voice: voiceName(character),
+    // who says what (a duet has two speakers; every other style has one)
+    segments: r.segments.map((seg) => ({ text: seg.text, character: who(seg.character) })),
+    candidates: r.candidates, picked: r.picked, pickedBy: r.pickedBy, fellBackFrom: r.fellBackFrom || null,
     promptMs: r.promptMs, firstTokenMs: r.firstTokenMs, candMs: r.candMs, pickMs: r.pickMs, llmMs: r.llmMs,
     model: LLM_MODEL,
   });
@@ -122,7 +125,7 @@ async function handleRoast(req, res) {
 
 async function handleLog(req, res) {
   const body = await readBody(req);
-  const allowed = ['id', 'type', 'level', 'momentType', 'momentKind', 'moment', 'roast', 'picked', 'pickedBy', 'mode', 'character',
+  const allowed = ['id', 'type', 'level', 'momentType', 'momentKind', 'moment', 'roast', 'picked', 'pickedBy', 'mode', 'character', 'partner', 'fellBackFrom',
     'layered', 'detectMs', 'reactionMs', 'promptMs', 'firstTokenMs', 'candMs', 'pickMs', 'llmMs', 'voiceMs', 'roastStartMs',
     'firstSoundMs', 'laughScore'];
   const row = { ts: new Date().toISOString() };
@@ -192,7 +195,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/') && !authorized) {
       return json(res, 401, { error: 'Access code needed. Open the link your host sent you.' });
     }
-    if (req.method === 'GET' && url.pathname === '/api/cast') return json(res, 200, { cast: publicCast(), byMoment: BY_MOMENT });
+    if (req.method === 'GET' && url.pathname === '/api/cast') return json(res, 200, { cast: publicCast(), byMoment: BY_MOMENT, partners: Object.fromEntries(CHARACTER_IDS.map((id) => [id, partnerOf(id)])) });
     if (req.method === 'POST' && url.pathname === '/api/warm') return json(res, 200, await warmUp());
     if (req.method === 'POST' && url.pathname === '/api/roast') return await handleRoast(req, res);
     if (req.method === 'GET' && url.pathname === '/api/speak') return await handleSpeak(req, res, url);

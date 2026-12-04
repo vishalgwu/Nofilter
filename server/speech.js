@@ -98,13 +98,13 @@ function openaiSpeech(text, character) {
   });
 }
 
-async function run(job) {
-  const t0 = performance.now();
+// Open the voice for one piece of text: ElevenLabs first, OpenAI as the fallback. null if both fail.
+async function openVoice(text, character) {
   let upstream = null;
   let provider = 'elevenlabs';
   if (process.env.ELEVENLABS_API_KEY) {
     try {
-      upstream = await elevenStream(job.text, job.character);
+      upstream = await elevenStream(text, character);
       if (!upstream.ok) {
         console.warn('ElevenLabs TTS failed', upstream.status, (await upstream.text()).slice(0, 200));
         upstream = null;
@@ -116,22 +116,68 @@ async function run(job) {
   }
   if (!upstream && process.env.OPENAI_API_KEY) {
     provider = 'openai';
-    try { upstream = await openaiSpeech(job.text, job.character); } catch (err) { console.warn('OpenAI TTS error', err.message); }
+    try { upstream = await openaiSpeech(text, character); } catch (err) { console.warn('OpenAI TTS error', err.message); }
   }
-  if (!upstream || !upstream.ok || !upstream.body) {
+  return upstream && upstream.ok && upstream.body ? { upstream, provider } : null;
+}
+
+// Every mp3 starts with a small ID3 metadata tag. Fine at the start of a stream, but the tag of the SECOND
+// segment would land in the middle of the first one and make decoders report "Header missing". So later
+// segments are appended without it. (ID3v2: "ID3", version, flags, then the tag size as 4 "syncsafe" bytes.)
+export function stripId3(buf) {
+  if (buf.length >= 10 && buf.toString('latin1', 0, 3) === 'ID3') {
+    const size = ((buf[6] & 0x7f) << 21) | ((buf[7] & 0x7f) << 14) | ((buf[8] & 0x7f) << 7) | (buf[9] & 0x7f);
+    const footer = buf[5] & 0x10 ? 10 : 0; // an optional 10-byte footer
+    return buf.subarray(10 + size + footer);
+  }
+  return buf;
+}
+
+async function readAll(upstream) {
+  const chunks = [];
+  const reader = upstream.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(Buffer.from(value));
+  }
+  return chunks;
+}
+
+// A roast is one or more segments, each spoken by its own character (a duet has two).
+// Accepts a plain string (spoken by `character`) or [{ text, character }].
+export function normalizeSegments(speech, character = DEFAULT_CHARACTER) {
+  const list = typeof speech === 'string' ? [{ text: speech, character }] : speech;
+  return list
+    .filter((seg) => seg && String(seg.text || '').trim())
+    .map((seg) => ({ text: String(seg.text), character: isCharacter(seg.character) ? seg.character : DEFAULT_CHARACTER }));
+}
+
+async function run(job) {
+  const t0 = performance.now();
+  // Every segment's request starts NOW, in parallel: while the first plays, the others are already downloading.
+  const opened = job.segments.map((seg) => openVoice(seg.text, seg.character));
+  const first = await opened[0];
+  if (!first) {
     job.tee.end(new Error('The voice failed. Check the ElevenLabs / OpenAI keys.'));
     job.settle();
     return;
   }
-  job.provider = provider;
+  job.provider = first.provider;
   job.settle();
+  // the later segments are read in the background and only appended once the first one has finished
+  const later = opened.slice(1).map((p) => p.then((o) => (o ? readAll(o.upstream) : [])).catch(() => []));
   try {
-    const reader = upstream.body.getReader();
+    const reader = first.upstream.body.getReader();
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
       if (job.firstByteMs == null) job.firstByteMs = Math.round(performance.now() - t0);
       job.tee.push(Buffer.from(value));
+    }
+    for (const chunks of later) {
+      const joined = Buffer.concat(await chunks); // a segment that failed is simply skipped
+      if (joined.length) job.tee.push(stripId3(joined));
     }
     job.tee.end();
   } catch (err) {
@@ -140,16 +186,19 @@ async function run(job) {
 }
 
 // Start voicing a roast right now (does not wait for the audio).
-export function startSpeech(id, text, character = DEFAULT_CHARACTER) {
-  if (!isCharacter(character)) character = DEFAULT_CHARACTER;
+//   speech: a string spoken by `character`, or [{ text, character }, ...] for a multi-voice roast
+export function startSpeech(id, speech, character = DEFAULT_CHARACTER) {
+  const segments = normalizeSegments(speech, character);
   let settle;
   const job = {
-    id, text, character, tee: new AudioTee(), provider: null, firstByteMs: null,
+    id, segments, text: segments.map((s) => s.text).join(' '), character: segments[0]?.character || DEFAULT_CHARACTER,
+    tee: new AudioTee(), provider: null, firstByteMs: null,
     ready: new Promise((r) => { settle = r; }),
     settle: () => settle(),
   };
   jobs.set(id, job);
   if (jobs.size > MAX_JOBS) jobs.delete(jobs.keys().next().value);
+  if (!segments.length) { job.tee.end(new Error('Nothing to say.')); job.settle(); return job; }
   run(job).catch((err) => { job.tee.end(err); job.settle(); });
   return job;
 }

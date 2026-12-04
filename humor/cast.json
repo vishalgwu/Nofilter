@@ -47,7 +47,8 @@
       "style": "",
       "examples": [],
       "hint": "",
-      "signature": ""
+      "signature": "",
+      "partner": "kid"
     },
     "announcer": {
       "name": "The Announcer",
@@ -82,7 +83,8 @@
         "He's panicking, folks! He's healing the enemy! Nobody saw this coming!"
       ],
       "hint": "breathless play-by-play. Address the crowd (\"folks\", \"ladies and gentlemen\") or narrate (\"And he's...\", \"Unbelievable scenes!\").",
-      "signature": "(^|[^a-z])(folks|ladies and gentlemen|and (he|she|they|it|the player)(['’]s| is)|unbelievable|incredible|scenes|what a|crowd)([^a-z]|$)"
+      "signature": "(^|[^a-z])(folks|ladies and gentlemen|and (he|she|they|it|the player)(['’]s| is)|unbelievable|incredible|scenes|what a|crowd)([^a-z]|$)",
+      "partner": "kid"
     },
     "tired": {
       "name": "Tired Friend",
@@ -116,7 +118,8 @@
         "Won by accident. Cool. I'll act surprised later."
       ],
       "hint": "flat and dry, ten words at most. Open with a flat reaction word (\"Great.\", \"Cool.\", \"Oh good.\", \"Wow.\", \"Sure.\"), then one dry observation.",
-      "signature": "(^|[^a-z])(great|cool|sure|fine|wow|oh good|love that|thrilled|riveting|whatever|fantastic|congrats|neat|impressive|here we go)([^a-z]|$)"
+      "signature": "(^|[^a-z])(great|cool|sure|fine|wow|oh good|love that|thrilled|riveting|whatever|fantastic|congrats|neat|impressive|here we go)([^a-z]|$)",
+      "partner": "grandma"
     },
     "kid": {
       "name": "Hyper Kid",
@@ -150,7 +153,8 @@
         "Why did you scream?! Was it a monster? Was it a MONSTER?!"
       ],
       "hint": "an excited kid. Say \"whoa\", \"no way\" or \"so cool\", use exclamation marks, and say exactly what you saw.",
-      "signature": "(^|[^a-z])(whoa|wow|no way|so cool|awesome|super|cool)([^a-z]|$)|!"
+      "signature": "(^|[^a-z])(whoa|wow|no way|so cool|awesome|super|cool)([^a-z]|$)|!",
+      "partner": "announcer"
     },
     "grandma": {
       "name": "Grandma",
@@ -185,7 +189,42 @@
         "Quit before the boss? That's alright, dear. Have a cookie."
       ],
       "hint": "a sweet grandma. Use \"oh dear\", \"sweetheart\" or \"bless your heart\"; the tease wrapped in kindness.",
-      "signature": "(^|[^a-z])(oh dear|dear|sweetheart|sweetie|bless|honey|darling|dearie)([^a-z]|$)"
+      "signature": "(^|[^a-z])(oh dear|dear|sweetheart|sweetie|bless|honey|darling|dearie)([^a-z]|$)",
+      "partner": "tired"
     }
-  }
+  },
+  "duets": [
+    {
+      "a": "announcer",
+      "b": "kid",
+      "lines": [
+        "And he's in the ocean again, folks!",
+        "He's a fish now!"
+      ]
+    },
+    {
+      "a": "tired",
+      "b": "grandma",
+      "lines": [
+        "Great. Another crash. Love that for us.",
+        "Oh dear, bless his heart."
+      ]
+    },
+    {
+      "a": "kid",
+      "b": "announcer",
+      "lines": [
+        "Whoa, you won with one health!",
+        "Unbelievable scenes, folks!"
+      ]
+    },
+    {
+      "a": "grandma",
+      "b": "tired",
+      "lines": [
+        "Oh sweetheart, you quit before the boss.",
+        "Cool. Great. Fine."
+      ]
+    }
+  ]
 }

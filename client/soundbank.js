@@ -102,8 +102,10 @@ export function pickPre({ type = 'general', main = null, level = 'spicy', last =
   const open = choose(sfxFor('open', type, level), last.open, rand);
   if (open) pre.push({ id: open, kind: 'sfx', at: 0, gain: 0.8, label: SFX[open].label });
 
+  // `main` may be one character or a list (a duet has two voices already; the interjection is a third)
+  const busy = [].concat(main || []);
   const lines = Object.entries(VOICE_LINES)
-    .filter(([, v]) => v.character !== main && (has(v.types, type) || has(v.types, 'general')))
+    .filter(([, v]) => !busy.includes(v.character) && (has(v.types, type) || has(v.types, 'general')))
     .map(([id]) => id);
   const line = rand() < 0.85 ? choose(lines, last.line, rand) : null;
   if (line) {

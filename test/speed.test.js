@@ -8,8 +8,8 @@ import { SOUNDS, REACTIONS, pickReaction } from '../client/fastlane.js';
 import { MOMENT_TYPES } from '../server/humor.js';
 
 // ---------- modes ----------
-test('there are three roast modes', () => {
-  assert.deepEqual(MODES, ['self', 'best', 'quick']);
+test('there are four roast modes (self, best, quick and duet)', () => {
+  assert.deepEqual(MODES, ['self', 'best', 'quick', 'duet']);
 });
 
 test('each mode asks for the right thing', () => {

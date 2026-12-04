@@ -61,11 +61,12 @@ const state = {
   hue: 36, // colour of the speaking character (the ring, the glow, the last word)
   layers: store.get('rc_layers') !== '0', // Stage 2: sound layers on (default) or just the single reaction
   byMoment: {}, // which character Auto uses for each moment type (from /api/cast)
+  partners: {}, // who each character plays off in a duet (from /api/cast)
   testMode: store.get('rc_test') === '1',
   tester: store.get('rc_tester') || '',
   session: 1, // set below from the tester's saved session number
   // How the roast is written: 'self' (best of 3) or 'quick' (one roast). ?mode=best tests the Day 3 judge.
-  mode: ['self', 'quick', 'best'].includes(new URLSearchParams(location.search).get('mode'))
+  mode: ['self', 'quick', 'duet', 'best'].includes(new URLSearchParams(location.search).get('mode'))
     ? new URLSearchParams(location.search).get('mode') : 'self',
   // One id per page load: the server uses it to remember running jokes for this session.
   sessionId: (crypto.randomUUID && crypto.randomUUID()) || String(Math.random()).slice(2) + Date.now(),
@@ -222,10 +223,11 @@ function setLevel(level) {
 el.seg.addEventListener('change', (e) => setLevel(e.target.value));
 setLevel('spicy');
 
-const MODE_INDEX = { self: 0, quick: 1 };
+const MODE_INDEX = { self: 0, quick: 1, duet: 2 };
 const MODE_HINTS = {
   self: 'Writes three takes and keeps its funniest.',
   quick: 'One take, straight away. Fastest.',
+  duet: 'Two voices: one roasts, another tops it.',
   best: 'Three takes, then a separate judge picks (slowest, test mode).',
 };
 function setMode(mode) {
@@ -263,6 +265,39 @@ function renderRoast(text) {
     p.appendChild(s);
   });
   el.roast.appendChild(p);
+}
+
+// A duet is shown as two lines, each labelled with who says it. Every other style is a single line.
+function renderSegments(segments) {
+  el.roast.innerHTML = '';
+  el.roast.classList.add('duet');
+  let n = 0;
+  segments.forEach((seg, si) => {
+    const p = document.createElement('p');
+    p.className = 'line';
+    p.setAttribute('aria-label', `${seg.character.name}: ${seg.text}`);
+    const who = document.createElement('span');
+    who.className = 'who';
+    who.style.setProperty('--h', seg.character.hue);
+    who.textContent = shortName(seg.character.name);
+    p.appendChild(who);
+    const words = seg.text.split(/\s+/).filter(Boolean);
+    words.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'w' + (si === segments.length - 1 && i === words.length - 1 ? ' last' : '');
+      s.style.setProperty('--n', n++);
+      s.textContent = w + (i < words.length - 1 ? ' ' : '');
+      p.appendChild(s);
+    });
+    el.roast.appendChild(p);
+  });
+}
+
+// Show a roast (live, replayed or from the history) in the right shape.
+function showRoast(item) {
+  if (item.segments && item.segments.length > 1) { renderSegments(item.segments); return; }
+  el.roast.classList.remove('duet');
+  renderRoast(item.text);
 }
 
 // After the roast ends, wait a beat (so the speaker tail is not heard) and listen again.
@@ -327,7 +362,8 @@ async function roast(auto = null) {
   const soundType = soundTypeOf(momentType);
   // who will probably speak (so the interjection comes from someone else); Auto follows the moment
   const predictedMain = state.character !== 'auto' ? state.character : state.byMoment[soundType] || null;
-  const react = state.layers ? startPre(soundType, predictedMain) : playReaction(momentType);
+  const busyVoices = state.mode === 'duet' ? [predictedMain, state.partners[predictedMain]] : predictedMain; // a duet already has two voices
+  const react = state.layers ? startPre(soundType, busyVoices) : playReaction(momentType);
   const reactionMs = react ? Math.round(react.startedAt - t0) : null;
   if (react) {
     setStage('speaking', 'Reaction');
@@ -350,19 +386,20 @@ async function roast(auto = null) {
       moment, momentType, transcript, seconds: auto?.seconds, level: state.level, mode: state.mode,
       character: state.character, sessionId: state.sessionId,
     });
-    renderRoast(r.roast);
+    const partner = r.segments.length > 1 ? r.segments[1].character : null; // set when this roast is a duet
+    showRoast({ text: r.roast, segments: r.segments });
     renderTakes(r);
-    showSpeaker(r.character);
+    showSpeaker(r.character, partner);
     // now the real moment type is known: pick the bed under the roast and the sting after it
     const extras = state.layers
       ? { bed: pickBed({ type: r.type, level: state.level }), sting: pickSting({ type: r.type, level: state.level, last: lastLayers }) }
       : null;
     if (extras?.sting) lastLayers.sting = extras.sting.id;
-    showMixLine(state.layers ? react?.picks || [] : null, extras, r.character);
+    showMixLine(state.layers ? react?.picks || [] : null, extras, r.character, partner);
     setStat(el.statWrite, el.vWrite, r.llmMs, grade(r.llmMs, 800, 1500));
     el.replayBtn.disabled = false;
     el.copyBtn.disabled = false;
-    state.current = { id: r.id, text: r.roast, level: r.level, moment: shownMoment, momentType, llmMs: r.llmMs, character: r.character };
+    state.current = { id: r.id, text: r.roast, level: r.level, moment: shownMoment, momentType, llmMs: r.llmMs, character: r.character, partner, segments: r.segments };
 
     const t = await playRoast(r.id, t0, react, extras);
     if (t) {
@@ -373,7 +410,7 @@ async function roast(auto = null) {
       syncStageRating(state.current); // shows the "Did it make you laugh?" row, unscored
       addHistory(state.current);
       log({
-        type: 'roast', id: r.id, level: r.level, mode: r.mode, character: r.character.id, momentType, momentKind: r.type, moment: shownMoment,
+        type: 'roast', id: r.id, level: r.level, mode: r.mode, fellBackFrom: r.fellBackFrom || undefined, character: r.character.id, partner: partner?.id, momentType, momentKind: r.type, moment: shownMoment,
         roast: r.roast, candidates: r.candidates, picked: r.picked, pickedBy: r.pickedBy,
         detectMs: auto?.detectMs, reactionMs, promptMs: r.promptMs, firstTokenMs: r.firstTokenMs,
         candMs: r.candMs, pickMs: r.pickMs, llmMs: r.llmMs,
@@ -396,12 +433,12 @@ el.roastBtn.addEventListener('click', () => roast());
 
 // What layered into this roast, in order: openers, the roast voice (over its bed), the sting.
 // `pre` is null when Sound layers is off.
-function showMixLine(pre, extras, c) {
+function showMixLine(pre, extras, c, partner = null) {
   el.mixLine.innerHTML = '';
   if (pre == null) { el.mixLine.hidden = true; return; }
   const steps = [
     ...pre.map((p) => ({ k: p.kind, t: p.label })),
-    { k: 'roast', t: `Roast: ${shortName(c.name)}${extras?.bed ? ` over ${extras.bed.label}` : ''}` },
+    { k: 'roast', t: `Roast: ${shortName(c.name)}${partner ? ` + ${shortName(partner.name)}` : ''}${extras?.bed ? ` over ${extras.bed.label}` : ''}` },
     ...(extras?.sting ? [{ k: 'sting', t: extras.sting.label }] : []),
   ];
   for (const s of steps) {
@@ -459,7 +496,7 @@ function showTrigger(t) {
 
 el.replayBtn.addEventListener('click', async () => {
   if (!state.current) return;
-  renderRoast(state.current.text);
+  showRoast(state.current);
   setStage('writing', 'Loading voice');
   await playRoast(state.current.id, performance.now());
 });
@@ -538,7 +575,7 @@ function addHistory(item) {
   btn.className = 'icon-btn'; btn.type = 'button'; btn.textContent = 'Play';
   btn.addEventListener('click', () => {
     state.current = item;
-    renderRoast(item.text);
+    showRoast(item);
     syncStageRating(item);
     playRoast(item.id, performance.now());
   });
@@ -866,20 +903,28 @@ function renderCast(list) {
 }
 
 // "Speaking as ..." on the stage, and the ring takes on the character's colour.
-function showSpeaker(c) {
+function showSpeaker(c, partner = null) {
   if (!c) return;
   state.hue = c.hue;
   el.stage.style.setProperty('--h', c.hue);
   el.speakerAv.style.setProperty('--h', c.hue);
   el.speakerAv.innerHTML = iconSvg(c.icon);
   el.speakerName.textContent = shortName(c.name);
+  el.speaker.querySelector('.partner')?.remove();
+  if (partner) {
+    const sp = document.createElement('span');
+    sp.className = 'partner';
+    sp.innerHTML = `<span class="av av-sm" style="--h:${partner.hue}">${iconSvg(partner.icon)}</span><span></span>`;
+    sp.lastChild.textContent = shortName(partner.name);
+    el.speaker.appendChild(sp);
+  }
   el.speaker.hidden = false;
 }
 
 el.cast.addEventListener('change', (e) => setCharacter(e.target.value, { sample: true }));
 el.cast.querySelector('.av[data-icon]').innerHTML = iconSvg('auto');
 setCharacter(state.character); // Auto's hint until the list arrives
-fetch('/api/cast').then((r) => r.json()).then((d) => { state.byMoment = d.byMoment || {}; renderCast(d.cast || []); }).catch(() => {});
+fetch('/api/cast').then((r) => r.json()).then((d) => { state.byMoment = d.byMoment || {}; state.partners = d.partners || {}; renderCast(d.cast || []); }).catch(() => {});
 
 // ---------- test bar ----------
 el.testbar.hidden = !state.testMode;

@@ -16,6 +16,7 @@ export const CHARACTERS = DATA.characters;
 export const ORDER = DATA.order;
 export const BY_MOMENT = DATA.byMoment;
 export const ROTATE = DATA.rotate;
+export const DUETS = DATA.duets; // hand-written two-line exchanges, used as examples
 export const CHARACTER_IDS = Object.keys(CHARACTERS);
 export const DEFAULT_CHARACTER = 'classic';
 
@@ -45,6 +46,22 @@ export function characterSection(id) {
   ].join('\n');
 }
 
+// For a duet: how the SECOND voice talks, plus the hand-written two-line exchanges as format examples.
+export function duetSection(main, partner) {
+  const p = CHARACTERS[partner];
+  if (!p || !p.style) return '';
+  const name = (id) => CHARACTERS[id].name;
+  return [
+    `## Second voice: ${p.name}`,
+    p.style,
+    'The way this character talks (copy the voice, never the jokes or the words):',
+    ...p.examples.map((e) => `- ${e}`),
+    `In a duet, ${name(main)} says line A (the roast) and ${p.name} says line B, a short reaction that tops it.`,
+    'Duet examples (copy the shape and the length, never the words):',
+    ...DUETS.map((d) => `- A (${name(d.a)}): ${d.lines[0]}  B (${name(d.b)}): ${d.lines[1]}`),
+  ].join('\n');
+}
+
 // Each character has a "signature": words and tics it must use (humor/cast.json). A roast that
 // is not in the character's voice is dropped, but only if one that IS in voice is left to pick.
 const SIGNATURES = Object.fromEntries(
@@ -57,8 +74,17 @@ export function dropOffVoice(list, id) {
 }
 export const voiceHint = (id) => CHARACTERS[id]?.hint || '';
 
-// Every hand-written character line, so the copy guard can catch a model that lifts one.
-export const castExamples = () => CHARACTER_IDS.flatMap((id) => CHARACTERS[id].examples);
+// Who a character plays off in a duet (the second voice). Always a different character.
+export const partnerOf = (id) => {
+  const p = CHARACTERS[id]?.partner;
+  return isCharacter(p) && p !== id ? p : 'announcer' === id ? 'kid' : 'announcer';
+};
+
+// Every hand-written character line (and duet line), so the copy guard can catch a model that lifts one.
+export const castExamples = () => [
+  ...CHARACTER_IDS.flatMap((id) => CHARACTERS[id].examples),
+  ...DUETS.flatMap((d) => d.lines),
+];
 
 // What the page needs to draw the picker (no voice ids, no prompts).
 export function publicCast() {

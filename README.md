@@ -93,6 +93,24 @@ Honest limits: your ElevenLabs account has no child or elderly voices, so the Ki
 - **Speed:** layering costs nothing measurable. In warm runs the browser's voice time was the same with and without layers (246 vs 250 ms), and every roast started in under 3 s.
 - **A bug found and fixed:** the leveling step used on the Day 4 reaction sounds (`ffmpeg loudnorm`) silently cut 1.2 s clips down to 0.8 s and left no fade-out. `scripts/audio-polish.mjs` now levels with a plain gain, limits peaks, fades the end, and refuses to keep any file that comes out shorter. The old reactions were re-leveled with it (`make-sounds.mjs --repolish`, free).
 
+**Day 8 (Stage 2): duets, and the Stage 2 speed check.** A new **Duet** style turns a roast into a two-voice exchange: the main character delivers the roast and a partner character tops it ("And he's in the ocean again, folks!" / "He's a fish now!").
+
+- **Partners:** each character plays off one other (Announcer with Kid, Tired Friend with Grandma; `partner` in [humor/cast.json](humor/cast.json)), with four hand-written example duets. The writer produces three exchanges and picks its own best, in one call. Each line must be in its own character's voice, and the same safety filters apply (no copies of the examples, no stock phrases).
+- **Two voices, one stream:** both lines are sent to the voice service at the same moment, so line B is already downloading while line A plays, and the audio is stitched in order. The first word arrives as fast as for any other style. Replays still come from memory.
+- **If a duet cannot be written**, it falls back to a single roast instead of failing, and the log records that (`fellBackFrom`). The time spent on the failed attempt is included in the numbers.
+- **The page** labels each line with its speaker in their colour, shows both characters in the speaker tag, and the mix line reads `Roast: Announcer + Hyper Kid`. The sound bank's interjection avoids both duet voices, so a third voice can join.
+- **The word cap for duets is 18 in total** (a single roast stays at 15). Measured on the real model, asking for 10 + 6 words gave a median of 15 and a 90th percentile of 18, so a 15-word cap rejected 42% of exchanges and about 1 in 7 duets fell back, which was slow. Two voices need a little more room, and the extra words only lengthen the audio, never the time to the first word.
+
+Measured with 36 roasts through the real page (sound layers on, the cast on Auto, the three styles interleaved so any drift in the model's speed hit them equally). Full table in [docs/speed-table-stage2.md](docs/speed-table-stage2.md), regenerated with `npm run speed -- --since <time> --layered on --write --out speed-table-stage2.md`:
+
+| Style | Roast starts speaking (median) | 90th percentile | Slowest | Under 3 s |
+| --- | --- | --- | --- | --- |
+| Quick | 0.84 s | 0.99 s | 1.00 s | 100% |
+| Best of 3 | 1.17 s | 1.43 s | 1.59 s | 100% |
+| Duet | 1.50 s | 1.73 s | 1.74 s | 100% |
+
+A duet costs about 0.3 s more than Best of 3, entirely in the writing step (it writes more text); the voice time is the same for all three. Stage 2's speed test, "layered roasts still start in under 3 seconds", is met with room to spare.
+
 To tune the humor, edit the guide or the examples and run `npm run eval`, which prints every candidate and the pick for a spread of moments. Real quality is measured with friends' laugh scores (Day 5), which the page logs to `data/timing-log.jsonl` with the candidates.
 
 ## What success looks like
