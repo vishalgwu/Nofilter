@@ -20,11 +20,20 @@ services:
         sync: false
       - key: DEEPGRAM_API_KEY
         sync: false
-      # required online: without it the server keeps the API and the mic locked (anyone could spend your credit)
-      - key: ACCESS_CODE
-        sync: false
-      # spending limits for a public link
-      - key: MAX_ROASTS_PER_MIN
+      # Open to everyone (no access code), protected by daily budgets instead. When the AI budget is spent,
+      # roasts switch to the free sound clips, so the site keeps working without spending more.
+      # To make it private instead: delete PUBLIC_DEMO and add ACCESS_CODE in Render.
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: MAX_AI_ROASTS_PER_DAY # all visitors together (each AI roast costs about 0.1 cents of OpenAI and ~60 ElevenLabs characters)
+        value: "150"
+      - key: MAX_AI_ROASTS_PER_VISITOR # per visitor per day
         value: "20"
-      - key: MAX_MICS
+      - key: MAX_MIC_MINUTES_PER_DAY # live listening for everyone together (Deepgram bills by the minute)
+        value: "60"
+      - key: MAX_MIC_SECONDS # one listening session, then it stops (press Start listening again)
+        value: "180"
+      - key: MAX_ROASTS_PER_MIN # per visitor, against spamming
+        value: "20"
+      - key: MAX_MICS # microphones open at the same time
         value: "3"

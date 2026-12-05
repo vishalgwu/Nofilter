@@ -1117,7 +1117,7 @@ async function checkHealth() {
     } else if (!h.openai) { el.status.dataset.state = 'bad'; el.statusText.textContent = 'OPENAI_API_KEY missing'; }
     else if (!h.deepgram) { el.status.dataset.state = 'warn'; el.statusText.textContent = 'DEEPGRAM_API_KEY missing'; }
     else if (!h.elevenlabs) { el.status.dataset.state = 'ok'; el.statusText.textContent = 'Ready (OpenAI voice)'; }
-    else { el.status.dataset.state = 'ok'; el.statusText.textContent = 'Ready'; }
+    else { el.status.dataset.state = 'ok'; el.statusText.textContent = h.access === 'demo' ? 'Ready · public demo' : 'Ready'; }
   } catch {
     el.status.dataset.state = 'bad';
     el.statusText.textContent = 'Server offline';

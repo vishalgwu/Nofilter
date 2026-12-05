@@ -127,11 +127,21 @@ To tune the humor, edit the guide or the examples and run `npm run eval`, which 
 RoastCast runs as one normal Node server (it needs WebSockets for the live microphone), so it is deployed on [Render](https://render.com), which runs it straight from GitHub. The settings live in [render.yaml](render.yaml).
 
 1. Sign in to Render with GitHub, choose **New > Blueprint**, and pick this repository.
-2. Render asks for four values. Paste them there, never into the repository: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `DEEPGRAM_API_KEY`, and `ACCESS_CODE` (a long secret word of your choice).
-3. Deploy. Open `https://<your-service>.onrender.com/?code=<your ACCESS_CODE>` once; the browser remembers it and the code leaves the address bar. Share that full link only with people you trust: their roasts are paid for by your keys.
+2. Render asks for three keys. Paste them there, never into the repository: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `DEEPGRAM_API_KEY`.
+3. Deploy, then open `https://<your-service>.onrender.com`. Anyone can use that link: no code, no sign-up.
 
-Good to know:
-- **No access code, no roasts:** online, the server keeps the API and the microphone locked until `ACCESS_CODE` is set, because anyone with the URL could spend your credit. Limits per visitor: 20 roasts a minute and 3 open microphones (change `MAX_ROASTS_PER_MIN` and `MAX_MICS` in Render). Setting a monthly spending limit in your OpenAI and ElevenLabs accounts is a good second fence.
+**It is a public demo, protected by budgets instead of a password.** With your real keys behind a public link, every AI roast anyone makes is paid by you, so the server limits spending per day:
+
+| Budget (per day, resets at midnight UTC) | Default | When it runs out |
+| --- | --- | --- |
+| AI roasts, all visitors together | 150 | roasts switch to the free sound clips |
+| AI roasts per visitor | 20 | that visitor gets sound clips |
+| Live listening, all visitors together | 60 minutes | "Start listening" pauses until tomorrow |
+| One listening session | 3 minutes | it stops; press Start listening again |
+
+Sound-clip roasts cost nothing, and with "Meme sounds: Mostly" about 3 in 4 roasts are clips, so the budgets go a long way. Change any of them in Render under **Environment** (`MAX_AI_ROASTS_PER_DAY`, `MAX_AI_ROASTS_PER_VISITOR`, `MAX_MIC_MINUTES_PER_DAY`, `MAX_MIC_SECONDS`). As a second fence, set a monthly spending limit in your OpenAI and ElevenLabs accounts.
+
+- **The safe default stays:** on a public host with neither `PUBLIC_DEMO=true` nor an `ACCESS_CODE`, the server keeps everything that costs money locked, so going public is always a deliberate choice. To make it private instead, delete `PUBLIC_DEMO` and set `ACCESS_CODE` in Render; then only people with `/?code=<your code>` can use it.
 - **Every push to `main` redeploys.**
 - **The free plan sleeps** after about 15 minutes without visitors; the first visit after that takes 30 to 60 seconds to wake it.
 - **The laugh log is temporary online:** Render's disk is wiped on every deploy, so run tester sessions locally if you want to keep the scores.

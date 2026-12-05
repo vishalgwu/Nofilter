@@ -12,7 +12,7 @@ import { writeRoast, defaultMode } from './roaster.js';
 import { startSpeech, getSpeech, warmSpeech, voiceName } from './speech.js';
 import { CHARACTERS, BY_MOMENT, CHARACTER_IDS, partnerOf, publicCast, resolveCharacter } from './cast.js';
 import { ACCEPTED_TYPES, LEVELS, MODES, SessionStore, countWords, resolveType } from './humor.js';
-import { isAuthorized, accessCookie, codeMatches, RateLimiter } from './guard.js';
+import { isAuthorized, accessCookie, codeMatches, RateLimiter, DailyBudget, KeyedDailyBudget, accessMode } from './guard.js';
 import { loadMemes, usable, pickMeme, rulePick, publicClip, fileForRequest, memesDir } from './memes.js';
 import { chatStream } from './llm.js';
 
@@ -35,9 +35,20 @@ const LLM_MODEL = process.env.OPENAI_MODEL || 'gpt-4.1-mini'; // fast, non-reaso
 
 // Sharing with testers (see docs/day5-test-guide.md). All optional; local use needs none of it.
 const ACCESS_CODE = process.env.ACCESS_CODE || '';
-// Fail safe: on a public host with no access code, anyone could spend your API credit, so the API and the
-// microphone stay locked until ACCESS_CODE is set.
-const LOCKED = Boolean(process.env.RENDER) && !ACCESS_CODE;
+// Who may use the site (see accessMode in guard.js): 'open' locally, 'code' with an ACCESS_CODE, 'demo' when
+// PUBLIC_DEMO=true on a public host (everyone, with daily budgets), and 'locked' on a public host with neither,
+// so going public without limits can never happen by accident.
+const MODE = accessMode({ publicHost: Boolean(process.env.RENDER), accessCode: ACCESS_CODE, publicDemo: process.env.PUBLIC_DEMO === 'true' });
+const LOCKED = MODE === 'locked';
+const DEMO = MODE === 'demo';
+const num = (v, fallback) => (v !== undefined && v !== '' && Number.isFinite(Number(v)) ? Number(v) : fallback);
+// Daily budgets protect your API credit in a public demo. AI roasts (OpenAI + ElevenLabs) are paid per use;
+// when a budget runs out the page plays one of your sound clips instead, which costs nothing.
+const aiToday = new DailyBudget(num(process.env.MAX_AI_ROASTS_PER_DAY, DEMO ? 150 : Infinity));
+const aiPerVisitor = new KeyedDailyBudget(num(process.env.MAX_AI_ROASTS_PER_VISITOR, DEMO ? 20 : Infinity));
+// Live listening (Deepgram) is paid per minute: a daily total, and a limit per listening session.
+const micSecondsToday = new DailyBudget(num(process.env.MAX_MIC_MINUTES_PER_DAY, DEMO ? 60 : Infinity) * 60);
+const MAX_MIC_SECONDS = num(process.env.MAX_MIC_SECONDS, DEMO ? 180 : Infinity);
 const roastLimiter = new RateLimiter(Number(process.env.MAX_ROASTS_PER_MIN) || 20);
 const MAX_MICS = Number(process.env.MAX_MICS) || 5; // each open mic streams to Deepgram, which bills by the minute
 let openMics = 0;
@@ -110,6 +121,13 @@ async function handleRoast(req, res) {
   const mode = MODES.includes(body.mode) ? body.mode : defaultMode();
   const audioOnly = ['scream', 'crash', 'silence'].includes(momentType); // detected from sound, no words needed
   if (!audioOnly && moment.length < 3) return json(res, 400, { error: 'Tell me what just happened first.' });
+  // the daily AI budget (public demo): when it is spent, say so; the page then plays a free sound clip instead
+  const ip = clientIp(req);
+  if (aiPerVisitor.left(ip) < 1 || aiToday.left() < 1) {
+    return json(res, 429, { error: 'AI roasts are resting until tomorrow. Enjoy the sound clips!', budget: true });
+  }
+  aiPerVisitor.take(ip);
+  aiToday.take();
 
   const ctx = { momentType, moment, transcript, seconds };
   const session = sessions.get(body.sessionId); // running jokes live here
@@ -127,7 +145,15 @@ async function handleRoast(req, res) {
       ctx.meme = meme;
     }
   }
-  const r = await writeRoast(ctx, level, session, mode, character);
+  let r;
+  try {
+    r = await writeRoast(ctx, level, session, mode, character);
+  } catch (err) {
+    // the writer failed (bad key, outage): that cost nothing, so it must not use up anyone's daily budget
+    aiPerVisitor.refund(ip);
+    aiToday.refund();
+    throw err;
+  }
   const id = randomUUID();
   startSpeech(id, r.segments); // the voice starts NOW, in parallel with this response travelling to the browser
   const c = CHARACTERS[character];
@@ -246,7 +272,8 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/health') {
       return json(res, 200, {
         ok: true, authorized, openai: !!OPENAI_KEY, elevenlabs: !!ELEVEN_KEY, deepgram: !!DEEPGRAM_KEY,
-        model: LLM_MODEL, mode: defaultMode(), memes: usable(loadMemes().clips).length,
+        model: LLM_MODEL, mode: defaultMode(), memes: usable(loadMemes().clips).length, access: MODE,
+        aiLeftToday: Number.isFinite(aiToday.limit) ? aiToday.left() : null,
       });
     }
     if ((url.pathname.startsWith('/api/') || url.pathname.startsWith('/memes/')) && !authorized) {
@@ -309,6 +336,23 @@ wss.on('connection', (client) => {
   let counted = true;
   const release = () => { if (counted) { counted = false; openMics--; } };
   client.on('close', release);
+  // listening costs money per minute: stop when today's minutes or this session's limit run out
+  if (micSecondsToday.left() < 10) {
+    send({ type: 'error', message: 'Live listening is resting until tomorrow. Typed roasts still work.' });
+    client.close();
+    return;
+  }
+  const micStart = Date.now();
+  const meter = setInterval(() => {
+    const sessionOver = (Date.now() - micStart) / 1000 >= MAX_MIC_SECONDS;
+    if (sessionOver || !micSecondsToday.take(10)) {
+      send({ type: 'error', message: sessionOver
+        ? `Listening stopped after ${MAX_MIC_SECONDS >= 60 ? `${Math.round(MAX_MIC_SECONDS / 60)} minutes` : `${MAX_MIC_SECONDS} seconds`} (demo limit). Press Start listening to go again.`
+        : 'Live listening is resting until tomorrow. Typed roasts still work.' });
+      client.close();
+    }
+  }, 10000);
+  client.on('close', () => clearInterval(meter));
 
   const queue = []; // audio that arrives before Deepgram is connected
   let ready = false;
@@ -361,6 +405,7 @@ server.listen(PORT, HOST, () => {
   console.log(`  Listening (speech-to-text): ${DEEPGRAM_KEY ? 'Deepgram nova-3' : 'MISSING DEEPGRAM_API_KEY'}`);
   console.log(`  Roast mode: ${defaultMode()} (self | best | quick, set ROAST_MODE in .env)`);
   console.log(`  Sharing: ${ACCESS_CODE ? 'ACCESS_CODE is set (open /?code=...)' : 'no access code (local use)'}; limits ${roastLimiter.max} roasts/min, ${MAX_MICS} mics`);
-  if (LOCKED) console.log('  LOCKED: this is a public host and ACCESS_CODE is not set. Add it in the host environment variables.');
+  if (LOCKED) console.log('  LOCKED: a public host with no ACCESS_CODE and no PUBLIC_DEMO=true. Set one of them in the host environment variables.');
+  if (DEMO) console.log(`  PUBLIC DEMO: open to everyone. Budgets per day: ${aiToday.limit} AI roasts (${aiPerVisitor.limit} per visitor), ${micSecondsToday.limit / 60} mic minutes (${MAX_MIC_SECONDS} s per session).`);
   warmUp().then((w) => console.log(`  Warm-up done in ${w.totalMs}ms (voice ${w.voiceMs}ms)`)).catch(() => {});
 });
