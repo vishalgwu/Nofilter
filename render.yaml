@@ -1,0 +1,30 @@
+# Render blueprint: Render reads this from GitHub and creates the web service.
+# Secrets are NOT in this file: "sync: false" makes Render ask you for each value when you create the service,
+# and they are stored in Render's dashboard (Environment), never in the repository.
+services:
+  - type: web
+    name: roastcast
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true # every push to main redeploys
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # your keys: paste them into Render, never into this file
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      # required online: without it the server keeps the API and the mic locked (anyone could spend your credit)
+      - key: ACCESS_CODE
+        sync: false
+      # spending limits for a public link
+      - key: MAX_ROASTS_PER_MIN
+        value: "20"
+      - key: MAX_MICS
+        value: "3"

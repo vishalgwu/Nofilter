@@ -6,11 +6,11 @@
   "type": "module",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=20.6"
+    "node": ">=22.9"
   },
   "scripts": {
-    "start": "node --env-file=.env server/index.js",
-    "dev": "node --watch --env-file=.env server/index.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --watch --env-file-if-exists=.env server/index.js",
     "test": "node --test \"test/*.test.js\"",
     "eval": "node --env-file=.env scripts/humor-eval.mjs",
     "speed": "node scripts/speed-report.mjs",

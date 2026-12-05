@@ -23,7 +23,11 @@ const LOG_FILE = process.env.TIMING_LOG
   : path.join(ROOT, 'data', 'timing-log.jsonl');
 
 const PORT = Number(process.env.PORT || 3000);
-const HOST = '127.0.0.1';
+// Locally the server only listens on this computer. On a host like Render it must listen on every interface
+// (Render sets RENDER=true); HOST overrides both.
+const HOST = process.env.HOST || (process.env.RENDER ? '0.0.0.0' : '127.0.0.1');
+// Behind a host's proxy every request comes from the proxy, so rate limits go by the visitor's real address.
+const clientIp = (req) => (process.env.RENDER && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress;
 const OPENAI_KEY = process.env.OPENAI_API_KEY || '';
 const ELEVEN_KEY = process.env.ELEVENLABS_API_KEY || '';
 const DEEPGRAM_KEY = process.env.DEEPGRAM_API_KEY || '';
@@ -31,6 +35,9 @@ const LLM_MODEL = process.env.OPENAI_MODEL || 'gpt-4.1-mini'; // fast, non-reaso
 
 // Sharing with testers (see docs/day5-test-guide.md). All optional; local use needs none of it.
 const ACCESS_CODE = process.env.ACCESS_CODE || '';
+// Fail safe: on a public host with no access code, anyone could spend your API credit, so the API and the
+// microphone stay locked until ACCESS_CODE is set.
+const LOCKED = Boolean(process.env.RENDER) && !ACCESS_CODE;
 const roastLimiter = new RateLimiter(Number(process.env.MAX_ROASTS_PER_MIN) || 20);
 const MAX_MICS = Number(process.env.MAX_MICS) || 5; // each open mic streams to Deepgram, which bills by the minute
 let openMics = 0;
@@ -90,7 +97,7 @@ async function handleSpeak(req, res, url) {
 // ---------- routes ----------
 async function handleRoast(req, res) {
   if (!OPENAI_KEY) return json(res, 500, { error: 'OPENAI_API_KEY is missing in .env' });
-  if (!roastLimiter.hit(req.socket.remoteAddress)) {
+  if (!roastLimiter.hit(clientIp(req))) {
     return json(res, 429, { error: 'Slow down a little: too many roasts in the last minute.' });
   }
   const body = await readBody(req);
@@ -139,7 +146,7 @@ async function handleRoast(req, res) {
 // A sound clip AS the roast (no AI voice). Moments with words get the clip the model thinks fits best;
 // a scream, crash or silence gets one by its tags, instantly. Works even when the roast writer is down.
 async function handleMeme(req, res) {
-  if (!roastLimiter.hit(req.socket.remoteAddress)) {
+  if (!roastLimiter.hit(clientIp(req))) {
     return json(res, 429, { error: 'Slow down a little: too many roasts in the last minute.' });
   }
   const body = await readBody(req);
@@ -226,7 +233,7 @@ async function serveStatic(res, pathname) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
-    const authorized = isAuthorized(ACCESS_CODE, req.headers.cookie);
+    const authorized = !LOCKED && isAuthorized(ACCESS_CODE, req.headers.cookie);
     // Open the shared link (it ends in ?code=...) once: it sets a cookie and the code leaves the address bar.
     if (ACCESS_CODE && req.method === 'GET' && url.searchParams.has('code') && codeMatches(ACCESS_CODE, url.searchParams.get('code'))) {
       url.searchParams.delete('code');
@@ -290,7 +297,7 @@ server.on('upgrade', (req, socket, head) => {
   // Same-origin only: another website must not be able to spend your Deepgram minutes.
   const origin = req.headers.origin;
   const sameOrigin = !origin || new URL(origin).host === req.headers.host;
-  if (url.pathname !== '/ws' || !sameOrigin || !isAuthorized(ACCESS_CODE, req.headers.cookie)) { socket.destroy(); return; }
+  if (url.pathname !== '/ws' || !sameOrigin || LOCKED || !isAuthorized(ACCESS_CODE, req.headers.cookie)) { socket.destroy(); return; }
   wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws));
 });
 
@@ -354,5 +361,6 @@ server.listen(PORT, HOST, () => {
   console.log(`  Listening (speech-to-text): ${DEEPGRAM_KEY ? 'Deepgram nova-3' : 'MISSING DEEPGRAM_API_KEY'}`);
   console.log(`  Roast mode: ${defaultMode()} (self | best | quick, set ROAST_MODE in .env)`);
   console.log(`  Sharing: ${ACCESS_CODE ? 'ACCESS_CODE is set (open /?code=...)' : 'no access code (local use)'}; limits ${roastLimiter.max} roasts/min, ${MAX_MICS} mics`);
+  if (LOCKED) console.log('  LOCKED: this is a public host and ACCESS_CODE is not set. Add it in the host environment variables.');
   warmUp().then((w) => console.log(`  Warm-up done in ${w.totalMs}ms (voice ${w.voiceMs}ms)`)).catch(() => {});
 });

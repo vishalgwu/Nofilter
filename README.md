@@ -122,6 +122,21 @@ A duet costs about 0.3 s more than Best of 3, entirely in the writing step (it w
 
 To tune the humor, edit the guide or the examples and run `npm run eval`, which prints every candidate and the pick for a spread of moments. Real quality is measured with friends' laugh scores (Day 5), which the page logs to `data/timing-log.jsonl` with the candidates.
 
+## Put it online (Render)
+
+RoastCast runs as one normal Node server (it needs WebSockets for the live microphone), so it is deployed on [Render](https://render.com), which runs it straight from GitHub. The settings live in [render.yaml](render.yaml).
+
+1. Sign in to Render with GitHub, choose **New > Blueprint**, and pick this repository.
+2. Render asks for four values. Paste them there, never into the repository: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `DEEPGRAM_API_KEY`, and `ACCESS_CODE` (a long secret word of your choice).
+3. Deploy. Open `https://<your-service>.onrender.com/?code=<your ACCESS_CODE>` once; the browser remembers it and the code leaves the address bar. Share that full link only with people you trust: their roasts are paid for by your keys.
+
+Good to know:
+- **No access code, no roasts:** online, the server keeps the API and the microphone locked until `ACCESS_CODE` is set, because anyone with the URL could spend your credit. Limits per visitor: 20 roasts a minute and 3 open microphones (change `MAX_ROASTS_PER_MIN` and `MAX_MICS` in Render). Setting a monthly spending limit in your OpenAI and ElevenLabs accounts is a good second fence.
+- **Every push to `main` redeploys.**
+- **The free plan sleeps** after about 15 minutes without visitors; the first visit after that takes 30 to 60 seconds to wake it.
+- **The laugh log is temporary online:** Render's disk is wiped on every deploy, so run tester sessions locally if you want to keep the scores.
+- **Sound clips:** only the enabled clips in `sounds/` are in the repository (see `sounds/.gitignore`, which `scripts/scan-memes.mjs` rewrites); disabled ones stay on your computer.
+
 ## What success looks like
 
 - A stranger opens the link, plays for two minutes, and laughs out loud at least once.
