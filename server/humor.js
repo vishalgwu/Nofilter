@@ -123,6 +123,12 @@ export function buildUserPrompt(ctx, level, type, session, strict = false, mode 
   if (ctx.transcript) lines.push(`Heard in the last 30 seconds (oldest first): "${ctx.transcript}"`);
   const memory = session ? session.summary(type) : '';
   if (memory) lines.push(memory);
+  // A sound clip plays right after the roast: the roast sets it up and matches its vibe.
+  if (ctx.meme) {
+    const said = ctx.meme.quote ? `, which says "${ctx.meme.quote}"` : '';
+    lines.push(`Right after your roast, a sound clip plays: "${ctx.meme.title}"${said} (vibe: ${(ctx.meme.vibes || []).join(', ') || 'funny'}). ` +
+      'Write the roast so it sets up that clip and matches its vibe, like a punchline landing on the sound. Do not quote the clip.');
+  }
   const short = `is specific to this exact moment, and is short: ideally 6 to 11 words, never more than ${MAX_WORDS}.`;
   if (mode === 'quick') {
     lines.push(`Write ONE roast of this moment. It ${short}`, 'Reply with only the roast text, nothing else.');
@@ -311,6 +317,12 @@ export class Session {
     this.events = []; // { type, moment, roast }
     this.counts = {};
     this.lastCharacter = null; // who spoke the previous roast (the cast rotates, never the same twice in a row)
+    this.recentMemes = []; // sound clips played lately in this session (so they do not repeat)
+    this.touched = Date.now();
+  }
+
+  noteMeme(id) {
+    this.recentMemes = [...this.recentMemes.filter((x) => x !== id), id].slice(-12);
     this.touched = Date.now();
   }
 

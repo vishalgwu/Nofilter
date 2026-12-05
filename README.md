@@ -111,6 +111,15 @@ Measured with 36 roasts through the real page (sound layers on, the cast on Auto
 
 A duet costs about 0.3 s more than Best of 3, entirely in the writing step (it writes more text); the voice time is the same for all three. Stage 2's speed test, "layered roasts still start in under 3 seconds", is met with room to spare.
 
+**Your own sound clips as roasts.** Drop meme sounds, movie lines and effects into `sounds/` at the project root and RoastCast uses them as roasts: most of the time the roast simply *is* the clip that fits the moment, with no AI voice.
+
+- **Cataloguing:** `node --env-file=.env scripts/scan-memes.mjs` measures every clip (length, loudness, silence at the start), transcribes it (Deepgram, or OpenAI as a fallback), and tags it with the model: a description, its vibe, the moments it fits (crash, scream, silence, lucky win, rage quit, panic, general), the roast levels, and whether it is safe for a stream. Duplicates are merged. The result is [humor/memes.json](humor/memes.json), which you can edit by hand (`"enabled": false` retires a clip). Your audio files are never changed: each clip plays at its measured loudness, skips its leading silence, and is cut with a fade after 8 seconds. Run the script again after adding clips; only new ones are processed.
+- **Picking:** a scream, crash or silence gets a fitting clip by its tags, instantly. A moment with words (something typed or said) gets the clip the model judges the best answer to those words, and if the model is unavailable it falls back to the tags. Recent clips are not repeated.
+- **Mixing with AI roasts:** "Meme sounds" in the page sets how often a roast is a clip: *Mostly* (about 3 in 4, the default), *Sometimes* (about 1 in 3) or *Off*. When an AI roast does run, a fitting clip is chosen *first* and the writer is told about it, so the roast sets the clip up and matches its vibe; the clip then plays as the punchline instead of a sound effect. If the AI writer fails, a clip answers the moment instead of an error.
+- **Speed:** a clip roast starts in about 70-180 ms in the browser, against about 1.1 s for an AI roast.
+- **Safety:** clips with slurs, attacks on a person, sexual content, self-harm or strong swearing are disabled, with the reason recorded, and the catalogue never stores their words. The laugh report ranks your clips by laughs so the duds can be retired.
+- **The first catalogue (166 unique clips from 174 files)** was tagged by a review of every clip's name and transcript (the OpenAI key was being rejected, so the model could not tag them): 118 enabled, 23 disabled as unsafe, 25 disabled because they could not be identified without listening or are not a reaction (long songs, numbered files). The audio itself is not in the repository.
+
 To tune the humor, edit the guide or the examples and run `npm run eval`, which prints every candidate and the pick for a spread of moments. Real quality is measured with friends' laugh scores (Day 5), which the page logs to `data/timing-log.jsonl` with the candidates.
 
 ## What success looks like

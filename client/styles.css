@@ -225,6 +225,9 @@ textarea::placeholder { color: var(--faint); }
 .roast .line { margin: 0 0 10px; }
 .roast .line:last-child { margin-bottom: 0; }
 .roast .who { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(var(--h, 36) 90% 68%); opacity: 0.9; }
+/* a sound-clip roast: its name, and what it says */
+.roast .clip-title { margin: 0; font-size: clamp(22px, 2.8vw, 28px); }
+.roast .clip-quote { margin: 8px 0 0; font-size: 15px; font-weight: 400; font-style: italic; letter-spacing: 0; color: var(--muted); }
 .roast-empty { color: var(--faint); font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .roast .w { display: inline-block; opacity: 0; transform: translateY(10px) scale(0.96); filter: blur(6px); animation: wordIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--n) * 70ms); white-space: pre; }
 .roast .w.last { background: linear-gradient(100deg, hsl(var(--h, 36) 95% 62%), hsl(calc(var(--h, 36) - 45) 90% 62%)); -webkit-background-clip: text; background-clip: text; color: transparent; }

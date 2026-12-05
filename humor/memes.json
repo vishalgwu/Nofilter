@@ -1,0 +1,5069 @@
+{
+  "generatedAt": "2026-12-05T00:00:46.297Z",
+  "dir": "sounds",
+  "clips": [
+    {
+      "id": "m05e5df76",
+      "hash": "05e5df7661f6",
+      "file": "101.mp3",
+      "aliases": [],
+      "seconds": 1.2,
+      "meanDb": -11.3,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.462,
+      "transcript": "Dia.",
+      "heardLanguage": "id",
+      "title": "Clip 101",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "ma6cdb3e9",
+      "hash": "a6cdb3e96f55",
+      "file": "131.mp3",
+      "aliases": [],
+      "seconds": 0.91,
+      "meanDb": -15,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.708,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Clip 131",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m1972c2df",
+      "hash": "1972c2df8fd7",
+      "file": "14.mp3",
+      "aliases": [],
+      "seconds": 0.81,
+      "meanDb": -12.9,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.556,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Clip 14",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mebf38e9b",
+      "hash": "ebf38e9bd043",
+      "file": "2.mp3",
+      "aliases": [],
+      "seconds": 0.43,
+      "meanDb": -14.5,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.668,
+      "transcript": "Two.",
+      "heardLanguage": "en",
+      "title": "Voice saying \"two\"",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Just a voice counting \"two\": no roast in it.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Two."
+    },
+    {
+      "id": "mb86f9b9f",
+      "hash": "b86f9b9fbb15",
+      "file": "22.mp3",
+      "aliases": [],
+      "seconds": 1.6,
+      "meanDb": -13,
+      "maxDb": 0,
+      "offset": 0.06,
+      "gain": 0.562,
+      "transcript": "Kumbhak when you grow",
+      "heardLanguage": "pt",
+      "title": "Clip 22",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "me352164f",
+      "hash": "e352164ff824",
+      "file": "3 (1).mp3",
+      "aliases": [
+        "3.mp3"
+      ],
+      "seconds": 0.51,
+      "meanDb": -15.3,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.733,
+      "transcript": "3",
+      "heardLanguage": "nl",
+      "title": "Voice saying \"three\"",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Just a voice counting \"three\": no roast in it.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m3de08932",
+      "hash": "3de089320a9f",
+      "file": "4.mp3",
+      "aliases": [],
+      "seconds": 0.69,
+      "meanDb": -16.1,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.804,
+      "transcript": "For",
+      "heardLanguage": "pt",
+      "title": "Voice saying \"four\"",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Just a voice counting \"four\": no roast in it.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m5787841d",
+      "hash": "5787841d8f94",
+      "file": "8.mp3",
+      "aliases": [],
+      "seconds": 1.38,
+      "meanDb": -8.8,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.347,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Clip 8",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m6dce21ae",
+      "hash": "6dce21ae9707",
+      "file": "ah-this-is-so-creepy.mp3",
+      "aliases": [],
+      "seconds": 2.44,
+      "meanDb": -13.6,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.603,
+      "transcript": "Oh, this is so creepy.",
+      "heardLanguage": "en",
+      "title": "This is so creepy",
+      "kind": "speech",
+      "vibes": [
+        "creepy",
+        "awkward"
+      ],
+      "moments": [
+        "silence",
+        "panic",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A voice saying \"Oh, this is so creepy.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Oh, this is so creepy."
+    },
+    {
+      "id": "mac6501f4",
+      "hash": "ac6501f47769",
+      "file": "all-i-want-is-the-girl.mp3",
+      "aliases": [],
+      "seconds": 1.47,
+      "meanDb": -13.1,
+      "maxDb": 0,
+      "offset": 0.05,
+      "gain": 0.569,
+      "transcript": "All I want is the girl.",
+      "heardLanguage": "en",
+      "title": "All I want is the girl",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "A romance line with no link to gameplay.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "All I want is the girl."
+    },
+    {
+      "id": "m176b5399",
+      "hash": "176b5399f867",
+      "file": "and-i-hope-we-won-t-have-anymore-trouble-out-of-you.mp3",
+      "aliases": [],
+      "seconds": 2.67,
+      "meanDb": -21,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "",
+      "heardLanguage": "es",
+      "title": "No more trouble out of you",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "dramatic"
+      ],
+      "moments": [
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A stern voice: \"And I hope we won't have any more trouble out of you.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mbef3b505",
+      "hash": "bef3b505c921",
+      "file": "and-we-re-going-to-have-a-lot-of-fun-tonight.mp3",
+      "aliases": [],
+      "seconds": 2.51,
+      "meanDb": -15.9,
+      "maxDb": -3.9,
+      "offset": 0,
+      "gain": 0.785,
+      "transcript": "And we're going to have a lot of fun tonight.",
+      "heardLanguage": "en",
+      "title": "A lot of fun tonight",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "creepy"
+      ],
+      "moments": [
+        "general",
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "An ominous \"And we're going to have a lot of fun tonight.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "And we're going to have a lot of fun tonight."
+    },
+    {
+      "id": "madcb7416",
+      "hash": "adcb741660af",
+      "file": "and-we-say-bye-bye.mp3",
+      "aliases": [],
+      "seconds": 1.48,
+      "meanDb": -18,
+      "maxDb": -4.6,
+      "offset": 0.07,
+      "gain": 1,
+      "transcript": "And we say bye bye.",
+      "heardLanguage": "en",
+      "title": "And we say bye bye",
+      "kind": "speech",
+      "vibes": [
+        "mocking",
+        "silly"
+      ],
+      "moments": [
+        "rage_quit",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A sing-song \"And we say bye bye.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "And we say bye bye."
+    },
+    {
+      "id": "m8fc41a62",
+      "hash": "8fc41a628550",
+      "file": "anime-girl-voice.mp3",
+      "aliases": [],
+      "seconds": 2.16,
+      "meanDb": -21.4,
+      "maxDb": -0.6,
+      "offset": 0.23,
+      "gain": 0.955,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "ja",
+      "title": "Anime girl \"yamete kudasai\"",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "This line is a sexual-innuendo meme: off for streams.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m4f264a4d",
+      "hash": "4f264a4d3907",
+      "file": "anyone-there.mp3",
+      "aliases": [],
+      "seconds": 0.9,
+      "meanDb": -13.6,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.603,
+      "transcript": "Anyone there?",
+      "heardLanguage": "en",
+      "title": "Anyone there?",
+      "kind": "speech",
+      "vibes": [
+        "awkward",
+        "sarcastic"
+      ],
+      "moments": [
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A voice calling \"Anyone there?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Anyone there?"
+    },
+    {
+      "id": "m99a2c77d",
+      "hash": "99a2c77d1522",
+      "file": "are-baap-re-yaad-aya.mp3",
+      "aliases": [],
+      "seconds": 1.71,
+      "meanDb": -19.7,
+      "maxDb": -2.8,
+      "offset": 0,
+      "gain": 1.216,
+      "transcript": "Allez voir voulez.",
+      "heardLanguage": "fr",
+      "title": "Are baap re, yaad aaya",
+      "kind": "speech",
+      "vibes": [
+        "shocked",
+        "panic"
+      ],
+      "moments": [
+        "panic",
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A Hindi meme line: a sudden panicked \"Oh no, I just remembered!\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Are baap re, yaad aaya!"
+    },
+    {
+      "id": "med5c4a08",
+      "hash": "ed5c4a0876fa",
+      "file": "are-you-kidding-me.mp3",
+      "aliases": [],
+      "seconds": 1,
+      "meanDb": -17.1,
+      "maxDb": -0.3,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "Are you kidding me?",
+      "heardLanguage": "en",
+      "title": "Are you kidding me?",
+      "kind": "speech",
+      "vibes": [
+        "disappointed",
+        "shocked"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy",
+        "savage"
+      ],
+      "description": "An exasperated \"Are you kidding me?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Are you kidding me?"
+    },
+    {
+      "id": "m7144715c",
+      "hash": "7144715cb081",
+      "file": "are-you-ok.mp3",
+      "aliases": [],
+      "seconds": 0.95,
+      "meanDb": -12.4,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.525,
+      "transcript": "",
+      "heardLanguage": "ja",
+      "title": "Are you OK?",
+      "kind": "speech",
+      "vibes": [
+        "awkward",
+        "sarcastic"
+      ],
+      "moments": [
+        "crash",
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A voice asking \"Are you OK?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Are you OK?"
+    },
+    {
+      "id": "m0372825d",
+      "hash": "0372825d3b79",
+      "file": "are-you-running-are-you-not-running.mp3",
+      "aliases": [],
+      "seconds": 2.67,
+      "meanDb": -15,
+      "maxDb": -0.4,
+      "offset": 0,
+      "gain": 0.708,
+      "transcript": "Are you running? Are you not running?",
+      "heardLanguage": "en",
+      "title": "Are you running or not?",
+      "kind": "speech",
+      "vibes": [
+        "panic",
+        "chaotic"
+      ],
+      "moments": [
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A confused \"Are you running? Are you not running?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Are you running? Are you not running?"
+    },
+    {
+      "id": "m5e0f9fc1",
+      "hash": "5e0f9fc142a7",
+      "file": "are-you-sure-you-can-handle-this.mp3",
+      "aliases": [],
+      "seconds": 1.47,
+      "meanDb": -17.2,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.891,
+      "transcript": "Are you sure you can handle this?",
+      "heardLanguage": "en",
+      "title": "Can you handle this?",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "mocking"
+      ],
+      "moments": [
+        "general",
+        "panic",
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A doubtful \"Are you sure you can handle this?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Are you sure you can handle this?"
+    },
+    {
+      "id": "m544cc758",
+      "hash": "544cc758dad1",
+      "file": "ayooogima.mp3",
+      "aliases": [],
+      "seconds": 8.35,
+      "meanDb": -20.2,
+      "maxDb": -0.1,
+      "offset": 0.16,
+      "gain": 0.902,
+      "transcript": "",
+      "heardLanguage": "ja",
+      "title": "Ayooogima",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m2d0e4817",
+      "hash": "2d0e48171182",
+      "file": "ayyy-ayyy-ayyy-scream.mp3",
+      "aliases": [],
+      "seconds": 17.26,
+      "meanDb": -21.7,
+      "maxDb": -2,
+      "offset": 0.05,
+      "gain": 1.122,
+      "transcript": "Hi. Hi. Hi. Hi. Hi. Hi. Hi. Hi. Bye. Bye.",
+      "heardLanguage": "en",
+      "title": "Ayyy ayyy ayyy scream",
+      "kind": "mixed",
+      "vibes": [
+        "chaotic",
+        "panic"
+      ],
+      "moments": [
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A long, ridiculous repeated scream.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m7bdfe9f3",
+      "hash": "7bdfe9f31690",
+      "file": "baby-laughing-meme.mp3",
+      "aliases": [],
+      "seconds": 6.59,
+      "meanDb": -23,
+      "maxDb": -3.8,
+      "offset": 0.2,
+      "gain": 1.38,
+      "transcript": "",
+      "heardLanguage": "ru",
+      "title": "Baby laughing",
+      "kind": "sfx",
+      "vibes": [
+        "mocking",
+        "silly"
+      ],
+      "moments": [
+        "crash",
+        "general",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A baby cackling with laughter.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m4decc52e",
+      "hash": "4decc52ee776",
+      "file": "bruh.mp3",
+      "aliases": [],
+      "seconds": 0.81,
+      "meanDb": -14.4,
+      "maxDb": -2.7,
+      "offset": 0,
+      "gain": 0.661,
+      "transcript": "Brah",
+      "heardLanguage": "nl",
+      "title": "Bruh",
+      "kind": "speech",
+      "vibes": [
+        "disappointed",
+        "sarcastic"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit",
+        "general",
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy",
+        "savage"
+      ],
+      "description": "A flat, unimpressed \"Bruh.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Bruh."
+    },
+    {
+      "id": "m52d61d23",
+      "hash": "52d61d23fe6e",
+      "file": "bullshit (1).mp3",
+      "aliases": [],
+      "seconds": 0.9,
+      "meanDb": -22.4,
+      "maxDb": -5.6,
+      "offset": 0,
+      "gain": 1.66,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "pl",
+      "title": "Bullshit",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m32ab354f",
+      "hash": "32ab354fc11c",
+      "file": "bullshit.mp3",
+      "aliases": [],
+      "seconds": 0.61,
+      "meanDb": -17.9,
+      "maxDb": -4.8,
+      "offset": 0,
+      "gain": 0.989,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "tr",
+      "title": "Bullshit",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m765e71c8",
+      "hash": "765e71c8505f",
+      "file": "but-we-have-people-who-are-stupid.mp3",
+      "aliases": [],
+      "seconds": 3.19,
+      "meanDb": -14.8,
+      "maxDb": -1.3,
+      "offset": 0,
+      "gain": 0.692,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "es",
+      "title": "People who are stupid",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "Calls people stupid: the guide never insults intelligence.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m4ac4928b",
+      "hash": "4ac4928b6362",
+      "file": "bye (1).mp3",
+      "aliases": [],
+      "seconds": 1.43,
+      "meanDb": -14.3,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.653,
+      "transcript": "Bye.",
+      "heardLanguage": "en",
+      "title": "Bye",
+      "kind": "speech",
+      "vibes": [
+        "mocking"
+      ],
+      "moments": [
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A curt \"Bye.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Bye."
+    },
+    {
+      "id": "m8fd7c9fd",
+      "hash": "8fd7c9fd2975",
+      "file": "bye.mp3",
+      "aliases": [],
+      "seconds": 1.89,
+      "meanDb": -13.4,
+      "maxDb": -1,
+      "offset": 0,
+      "gain": 0.589,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Bye (2)",
+      "kind": "speech",
+      "vibes": [
+        "mocking",
+        "silly"
+      ],
+      "moments": [
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A short goodbye.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Bye!"
+    },
+    {
+      "id": "m0096dda1",
+      "hash": "0096dda1f168",
+      "file": "calm-down-man (1).mp3",
+      "aliases": [
+        "calm-down-man.mp3"
+      ],
+      "seconds": 1.11,
+      "meanDb": -13.9,
+      "maxDb": -0.2,
+      "offset": 0,
+      "gain": 0.624,
+      "transcript": "Calm down, man.",
+      "heardLanguage": "en",
+      "title": "Calm down, man",
+      "kind": "speech",
+      "vibes": [
+        "calm",
+        "sarcastic"
+      ],
+      "moments": [
+        "scream",
+        "panic",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A chill \"Calm down, man.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Calm down, man."
+    },
+    {
+      "id": "m413ea49b",
+      "hash": "413ea49bbafc",
+      "file": "calm-the-fuck-down.mp3",
+      "aliases": [],
+      "seconds": 1.26,
+      "meanDb": -15.2,
+      "maxDb": -0.2,
+      "offset": 0,
+      "gain": 0.724,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Calm the f*** down",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "me27937c9",
+      "hash": "e27937c9ad09",
+      "file": "chewbacca.swf.mp3",
+      "aliases": [],
+      "seconds": 1.61,
+      "meanDb": -10.3,
+      "maxDb": -1.5,
+      "offset": 0,
+      "gain": 0.412,
+      "transcript": "",
+      "heardLanguage": "uk",
+      "title": "Chewbacca roar",
+      "kind": "sfx",
+      "vibes": [
+        "silly",
+        "chaotic"
+      ],
+      "moments": [
+        "scream",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "Chewbacca roaring.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mcca553fc",
+      "hash": "cca553fc46be",
+      "file": "chicken-on-tree-screaming.mp3",
+      "aliases": [],
+      "seconds": 5.73,
+      "meanDb": -17.5,
+      "maxDb": -6.3,
+      "offset": 0.37,
+      "gain": 0.944,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Chicken screaming",
+      "kind": "sfx",
+      "vibes": [
+        "chaotic",
+        "silly"
+      ],
+      "moments": [
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A chicken in a tree screaming its head off.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m2cd6210a",
+      "hash": "2cd6210a45d0",
+      "file": "chicken-tree-scream_3fBuCLP.mp3",
+      "aliases": [],
+      "seconds": 12,
+      "meanDb": -28.5,
+      "maxDb": -12.6,
+      "offset": 0,
+      "gain": 2.512,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Chicken scream (long)",
+      "kind": "sfx",
+      "vibes": [
+        "chaotic",
+        "silly"
+      ],
+      "moments": [
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "savage"
+      ],
+      "description": "A longer version of the screaming chicken.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "ma928027c",
+      "hash": "a928027c4367",
+      "file": "cinematic-suspense-riser.mp3",
+      "aliases": [],
+      "seconds": 10.07,
+      "meanDb": -17.6,
+      "maxDb": -0.2,
+      "offset": 0.21,
+      "gain": 0.912,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Suspense riser",
+      "kind": "music",
+      "vibes": [
+        "dramatic",
+        "creepy"
+      ],
+      "moments": [
+        "silence",
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A cinematic tension riser, like before a jump scare.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mf4261d64",
+      "hash": "f4261d6452c3",
+      "file": "crying.mp3",
+      "aliases": [],
+      "seconds": 2.69,
+      "meanDb": -10.5,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.422,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Crying",
+      "kind": "sfx",
+      "vibes": [
+        "sad",
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "Someone sobbing.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m50a76673",
+      "hash": "50a766733e19",
+      "file": "daddyy-chill.mp3",
+      "aliases": [],
+      "seconds": 1.09,
+      "meanDb": -27.7,
+      "maxDb": -10.4,
+      "offset": 0,
+      "gain": 2.512,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "it",
+      "title": "Daddy chill",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Innuendo-flavoured meme: off for streams by default.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m2678f61e",
+      "hash": "2678f61e3d06",
+      "file": "damn-girl-that-s-cool.mp3",
+      "aliases": [],
+      "seconds": 1.65,
+      "meanDb": -19.1,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "Damn, girl. That's cold.",
+      "heardLanguage": "en",
+      "title": "Damn, that's cold",
+      "kind": "speech",
+      "vibes": [
+        "mocking",
+        "sarcastic"
+      ],
+      "moments": [
+        "general",
+        "crash"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A reaction to a harsh burn: \"Damn, girl. That's cold.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Damn, girl. That's cold."
+    },
+    {
+      "id": "meed5ce3c",
+      "hash": "eed5ce3c8324",
+      "file": "danger-alarm-sound-effect-meme.mp3",
+      "aliases": [],
+      "seconds": 15.19,
+      "meanDb": -6,
+      "maxDb": 0,
+      "offset": 0.3,
+      "gain": 0.251,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Danger alarm",
+      "kind": "sfx",
+      "vibes": [
+        "panic",
+        "chaotic"
+      ],
+      "moments": [
+        "panic",
+        "crash"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A loud danger alarm meme.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m55ba0d1b",
+      "hash": "55ba0d1bfd72",
+      "file": "death-note-confusion-sound.mp3",
+      "aliases": [],
+      "seconds": 8.66,
+      "meanDb": -20.4,
+      "maxDb": -3.3,
+      "offset": 0.22,
+      "gain": 1.303,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Death Note confusion",
+      "kind": "music",
+      "vibes": [
+        "dramatic",
+        "awkward"
+      ],
+      "moments": [
+        "silence",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The tense, confused Death Note music sting.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m8d0c334e",
+      "hash": "8d0c334ea3a2",
+      "file": "did-you-hear-what-i-said.mp3",
+      "aliases": [],
+      "seconds": 1.32,
+      "meanDb": -15.9,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.785,
+      "transcript": "",
+      "heardLanguage": "es",
+      "title": "Did you hear what I said?",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "silence",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "An impatient \"Did you hear what I said?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Did you hear what I said?"
+    },
+    {
+      "id": "m7790532b",
+      "hash": "7790532b03e4",
+      "file": "dj-chicken.mp3",
+      "aliases": [],
+      "seconds": 28.21,
+      "meanDb": -12.6,
+      "maxDb": 0,
+      "offset": 0.38,
+      "gain": 0.537,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "DJ Chicken",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "A long song (28 s) with no clear reaction moment.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m660c73bd",
+      "hash": "660c73bda2e3",
+      "file": "do-it-now.mp3",
+      "aliases": [],
+      "seconds": 1.11,
+      "meanDb": -14.2,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.646,
+      "transcript": "Do it now.",
+      "heardLanguage": "en",
+      "title": "Do it now",
+      "kind": "speech",
+      "vibes": [
+        "panic",
+        "dramatic"
+      ],
+      "moments": [
+        "panic",
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A pushy \"Do it now.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Do it now."
+    },
+    {
+      "id": "mc5ad6492",
+      "hash": "c5ad64923838",
+      "file": "do-you-understand.mp3",
+      "aliases": [],
+      "seconds": 1.16,
+      "meanDb": -12.3,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.519,
+      "transcript": "Do you understand?",
+      "heardLanguage": "en",
+      "title": "Do you understand?",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A stern \"Do you understand?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Do you understand?"
+    },
+    {
+      "id": "mba461671",
+      "hash": "ba461671206a",
+      "file": "don-t-worry-about-it.mp3",
+      "aliases": [],
+      "seconds": 1.16,
+      "meanDb": -18.4,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "Don't worry about it.",
+      "heardLanguage": "en",
+      "title": "Don't worry about it",
+      "kind": "speech",
+      "vibes": [
+        "calm",
+        "sarcastic"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle"
+      ],
+      "description": "A reassuring \"Don't worry about it.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Don't worry about it."
+    },
+    {
+      "id": "m52a1a4ce",
+      "hash": "52a1a4ce358b",
+      "file": "eh-eh-ehhhh.mp3",
+      "aliases": [
+        "ehh-ehh-ehhhh.mp3"
+      ],
+      "seconds": 7.05,
+      "meanDb": -32.7,
+      "maxDb": -6.6,
+      "offset": 0.27,
+      "gain": 1.905,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Eh eh ehhhh",
+      "kind": "mixed",
+      "vibes": [
+        "disappointed",
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A drawn-out disappointed \"eh eh ehhhh\".",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mb84165eb",
+      "hash": "b84165eb89f1",
+      "file": "fahhhhh.mp3",
+      "aliases": [],
+      "seconds": 1.72,
+      "meanDb": -23.7,
+      "maxDb": -9.4,
+      "offset": 0,
+      "gain": 1.928,
+      "transcript": "2",
+      "heardLanguage": "pl",
+      "title": "FAHHH",
+      "kind": "speech",
+      "vibes": [
+        "shocked"
+      ],
+      "moments": [
+        "crash",
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A loud shocked \"FAHHH\" meme.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "FAHHH!"
+    },
+    {
+      "id": "mf8705131",
+      "hash": "f8705131987b",
+      "file": "fahhhhhhhhhhhhhh.mp3",
+      "aliases": [],
+      "seconds": 1.92,
+      "meanDb": -4.7,
+      "maxDb": 0,
+      "offset": 0.05,
+      "gain": 0.216,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "FAHHHHHH (long)",
+      "kind": "speech",
+      "vibes": [
+        "shocked",
+        "chaotic"
+      ],
+      "moments": [
+        "crash",
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "savage"
+      ],
+      "description": "An even longer \"FAHHH\".",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "FAHHHHHHH!"
+    },
+    {
+      "id": "m42f6a36e",
+      "hash": "42f6a36e281f",
+      "file": "failure-price-is-right.mp3",
+      "aliases": [],
+      "seconds": 5.06,
+      "meanDb": -14.4,
+      "maxDb": -0.6,
+      "offset": 0,
+      "gain": 0.661,
+      "transcript": "Tingkung tubuh.",
+      "heardLanguage": "id",
+      "title": "Price Is Right fail horn",
+      "kind": "sfx",
+      "vibes": [
+        "disappointed",
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The Price Is Right losing horn.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mc9c1035f",
+      "hash": "c9c1035ff8b9",
+      "file": "family-guy-oh-no-i-know-family-guy-oh-no-i-know.mp3",
+      "aliases": [],
+      "seconds": 3.16,
+      "meanDb": -14.1,
+      "maxDb": -0.8,
+      "offset": 0.19,
+      "gain": 0.638,
+      "transcript": "Oh, no. Oh, no.",
+      "heardLanguage": "en",
+      "title": "Oh no, I know (Family Guy)",
+      "kind": "speech",
+      "vibes": [
+        "panic",
+        "dramatic"
+      ],
+      "moments": [
+        "panic",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "Family Guy's panicked \"Oh no, oh no.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Oh no. Oh no."
+    },
+    {
+      "id": "mc577654f",
+      "hash": "c577654faefd",
+      "file": "fantastic.mp3",
+      "aliases": [],
+      "seconds": 0.82,
+      "meanDb": -28.6,
+      "maxDb": -13.9,
+      "offset": 0,
+      "gain": 2.512,
+      "transcript": "Fantastisk",
+      "heardLanguage": "da",
+      "title": "Fantastic",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "lucky_win",
+        "general",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A flat \"Fantastic.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Fantastic."
+    },
+    {
+      "id": "mb57d0321",
+      "hash": "b57d0321736e",
+      "file": "fart-button.mp3",
+      "aliases": [],
+      "seconds": 0.33,
+      "meanDb": -13.7,
+      "maxDb": -0.3,
+      "offset": 0,
+      "gain": 0.61,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Fart",
+      "kind": "sfx",
+      "vibes": [
+        "silly"
+      ],
+      "moments": [
+        "general",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A quick fart noise.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m60c8407b",
+      "hash": "60c8407bbba2",
+      "file": "fart-funk_CjJMdYZ.mp3",
+      "aliases": [],
+      "seconds": 12.06,
+      "meanDb": -7.6,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.302,
+      "transcript": "Are you weak?",
+      "heardLanguage": "en",
+      "title": "Fart funk",
+      "kind": "music",
+      "vibes": [
+        "silly",
+        "chaotic"
+      ],
+      "moments": [
+        "general"
+      ],
+      "levels": [
+        "spicy"
+      ],
+      "description": "A funky tune made of farts.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mbd9fb33e",
+      "hash": "bd9fb33e0820",
+      "file": "fast-money-round-win-family-feud (1).mp3",
+      "aliases": [
+        "fast-money-round-win-family-feud.mp3"
+      ],
+      "seconds": 10.24,
+      "meanDb": -27.4,
+      "maxDb": -10.3,
+      "offset": 0.44,
+      "gain": 2.512,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Family Feud win",
+      "kind": "music",
+      "vibes": [
+        "celebration",
+        "triumphant"
+      ],
+      "moments": [
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The Family Feud fast-money win jingle.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m8a00c4df",
+      "hash": "8a00c4dffaf8",
+      "file": "fine-with-me.mp3",
+      "aliases": [],
+      "seconds": 1.29,
+      "meanDb": -18.3,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "Fanot me.",
+      "heardLanguage": "lv",
+      "title": "Fine with me",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "calm"
+      ],
+      "moments": [
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A shrugging \"Fine with me.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Fine with me."
+    },
+    {
+      "id": "m2ea4c145",
+      "hash": "2ea4c14511ff",
+      "file": "flightreacts-dolphin-laugh_fW4DqCL.mp3",
+      "aliases": [],
+      "seconds": 3.57,
+      "meanDb": -9,
+      "maxDb": 0,
+      "offset": 1.07,
+      "gain": 0.355,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Dolphin laugh",
+      "kind": "mixed",
+      "vibes": [
+        "mocking",
+        "silly"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "FlightReacts' screeching dolphin laugh.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m6c2f40d9",
+      "hash": "6c2f40d9f883",
+      "file": "flipagram-roast-omg.mp3",
+      "aliases": [],
+      "seconds": 7.17,
+      "meanDb": -19.1,
+      "maxDb": -7.4,
+      "offset": 0,
+      "gain": 1.135,
+      "transcript": "Oh my",
+      "heardLanguage": "en",
+      "title": "OMG roast",
+      "kind": "mixed",
+      "vibes": [
+        "mocking"
+      ],
+      "moments": [
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "An \"Oh my god\" roast reaction.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m351f2fcc",
+      "hash": "351f2fcc700d",
+      "file": "foquitos-de-navidad-remix (1).mp3",
+      "aliases": [
+        "foquitos-de-navidad-remix.mp3"
+      ],
+      "seconds": 15.71,
+      "meanDb": -13.4,
+      "maxDb": 0,
+      "offset": 0.18,
+      "gain": 0.589,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Foquitos de Navidad remix",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "A Christmas song remix with no reaction moment.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m23305088",
+      "hash": "23305088450d",
+      "file": "for-many-many-years-to-come.mp3",
+      "aliases": [],
+      "seconds": 3.3,
+      "meanDb": -15.9,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.785,
+      "transcript": "For many, many years to come.",
+      "heardLanguage": "en",
+      "title": "For many years to come",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "dramatic"
+      ],
+      "moments": [
+        "lucky_win",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A grand \"For many, many years to come.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "For many, many years to come."
+    },
+    {
+      "id": "mc930453c",
+      "hash": "c930453c3038",
+      "file": "ftc-roast-mp3.mp3",
+      "aliases": [],
+      "seconds": 6.12,
+      "meanDb": -19,
+      "maxDb": -4,
+      "offset": 0.07,
+      "gain": 1.122,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "FTC roast",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "Contains racial and ableist slurs and attacks the person: never for this app.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mfe91a0b5",
+      "hash": "fe91a0b5c154",
+      "file": "fuck.mp3",
+      "aliases": [],
+      "seconds": 0.82,
+      "meanDb": -14.4,
+      "maxDb": -0.4,
+      "offset": 0,
+      "gain": 0.661,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "da",
+      "title": "F***!",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "ma20ddefb",
+      "hash": "a20ddefbdc29",
+      "file": "funky-ehh.mp3",
+      "aliases": [],
+      "seconds": 7.19,
+      "meanDb": -18.6,
+      "maxDb": -2.3,
+      "offset": 0.06,
+      "gain": 1.072,
+      "transcript": "Maybe. Oh, like, maybe you meet at a bar. We'll drive a funky",
+      "heardLanguage": "en",
+      "title": "Funky ehh",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Unclear rambling speech; no clear roast use.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Maybe. Oh, like, maybe you meet at a bar. We'll drive a funky"
+    },
+    {
+      "id": "m71fd82fe",
+      "hash": "71fd82fea8fd",
+      "file": "funny-snoring.mp3",
+      "aliases": [],
+      "seconds": 5.08,
+      "meanDb": -16.4,
+      "maxDb": -0.6,
+      "offset": 0.21,
+      "gain": 0.832,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Snoring",
+      "kind": "sfx",
+      "vibes": [
+        "silly",
+        "sarcastic"
+      ],
+      "moments": [
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "Loud cartoon snoring: perfect for a long silence.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m01ac9b47",
+      "hash": "01ac9b47ada1",
+      "file": "gachimuchi-aaaahhhh.mp3",
+      "aliases": [],
+      "seconds": 4.43,
+      "meanDb": -22,
+      "maxDb": -14.1,
+      "offset": 0,
+      "gain": 1.585,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Gachimuchi",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "A meme from adult content: off for streams.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m455e4fa7",
+      "hash": "455e4fa76988",
+      "file": "gay_nsbHFzP.mp3",
+      "aliases": [],
+      "seconds": 5.5,
+      "meanDb": -22.7,
+      "maxDb": -1.1,
+      "offset": 0.06,
+      "gain": 1.012,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Gay meme",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "A homophobic meme: never for this app.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mc1c6b15a",
+      "hash": "c1c6b15a430d",
+      "file": "gertrude.mp3",
+      "aliases": [],
+      "seconds": 7.96,
+      "meanDb": -28.2,
+      "maxDb": -9.7,
+      "offset": 0.11,
+      "gain": 2.512,
+      "transcript": "",
+      "heardLanguage": "ru",
+      "title": "Gertrude",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m69ace502",
+      "hash": "69ace50208ce",
+      "file": "get-away-from-her-you-sonofabitch.mp3",
+      "aliases": [],
+      "seconds": 1.76,
+      "meanDb": -13.3,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.582,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Get away from her!",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m4b48f9b3",
+      "hash": "4b48f9b37af6",
+      "file": "get-noob-flamingo-roasting-noobs.mp3",
+      "aliases": [],
+      "seconds": 1.34,
+      "meanDb": -6.5,
+      "maxDb": 0,
+      "offset": 0.08,
+      "gain": 0.266,
+      "transcript": "Good news.",
+      "heardLanguage": "pl",
+      "title": "Get noob",
+      "kind": "speech",
+      "vibes": [
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "general",
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "Flamingo's \"Get noob\" taunt.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Get noob."
+    },
+    {
+      "id": "m0f3f86b2",
+      "hash": "0f3f86b2341a",
+      "file": "gopgopgop.mp3",
+      "aliases": [],
+      "seconds": 5.04,
+      "meanDb": -11.5,
+      "maxDb": 0,
+      "offset": 0.18,
+      "gain": 0.473,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Gop gop gop",
+      "kind": "mixed",
+      "vibes": [
+        "chaotic",
+        "silly"
+      ],
+      "moments": [
+        "panic",
+        "general"
+      ],
+      "levels": [
+        "spicy"
+      ],
+      "description": "A frantic \"gop gop gop\" chant.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m3f8dfc56",
+      "hash": "3f8dfc5626ae",
+      "file": "got-damn-it.mp3",
+      "aliases": [],
+      "seconds": 0.77,
+      "meanDb": -15.2,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.724,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "God damn it",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m72eaa895",
+      "hash": "72eaa8958882",
+      "file": "gta-v-death-sound-effect-102.mp3",
+      "aliases": [],
+      "seconds": 7.75,
+      "meanDb": -21.4,
+      "maxDb": -0.6,
+      "offset": 0.07,
+      "gain": 0.955,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "GTA \"Wasted\"",
+      "kind": "music",
+      "vibes": [
+        "dramatic",
+        "disappointed"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy",
+        "savage"
+      ],
+      "description": "The GTA V death / \"Wasted\" sound.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m03e10019",
+      "hash": "03e100190c11",
+      "file": "ha.mp3",
+      "aliases": [],
+      "seconds": 0.49,
+      "meanDb": -14.4,
+      "maxDb": -3.1,
+      "offset": 0,
+      "gain": 0.661,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Ha!",
+      "kind": "speech",
+      "vibes": [
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy",
+        "savage"
+      ],
+      "description": "A single mocking \"Ha!\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mdc909f8a",
+      "hash": "dc909f8a2209",
+      "file": "have-to-go.mp3",
+      "aliases": [],
+      "seconds": 1.16,
+      "meanDb": -19,
+      "maxDb": -0.7,
+      "offset": 0.1,
+      "gain": 0.966,
+      "transcript": "Have to get going.",
+      "heardLanguage": "en",
+      "title": "Have to get going",
+      "kind": "speech",
+      "vibes": [
+        "awkward"
+      ],
+      "moments": [
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "An awkward \"Have to get going.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Have to get going."
+    },
+    {
+      "id": "mc445b9d4",
+      "hash": "c445b9d4e375",
+      "file": "he-s-just-an-old-racist-asshole-that-s-his-deal.mp3",
+      "aliases": [],
+      "seconds": 3.3,
+      "meanDb": -19.5,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Old racist",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "Swearing about racism: never for this app.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m9502ab32",
+      "hash": "9502ab32670b",
+      "file": "helicopter-meme.mp3",
+      "aliases": [],
+      "seconds": 7.84,
+      "meanDb": -13.3,
+      "maxDb": -0.2,
+      "offset": 0.13,
+      "gain": 0.582,
+      "transcript": "Helicopter. Helicopter.",
+      "heardLanguage": "en",
+      "title": "Helicopter helicopter",
+      "kind": "mixed",
+      "vibes": [
+        "chaotic",
+        "silly"
+      ],
+      "moments": [
+        "panic",
+        "general"
+      ],
+      "levels": [
+        "spicy"
+      ],
+      "description": "The chaotic \"Helicopter, helicopter\" meme.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Helicopter, helicopter!"
+    },
+    {
+      "id": "m42da643a",
+      "hash": "42da643afd25",
+      "file": "hello-motherf-r.mp3",
+      "aliases": [],
+      "seconds": 1.49,
+      "meanDb": -18.1,
+      "maxDb": -0.7,
+      "offset": 0,
+      "gain": 0.966,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "tr",
+      "title": "Hello, mother***",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mae1e0a8d",
+      "hash": "ae1e0a8df4af",
+      "file": "hello.mp3",
+      "aliases": [],
+      "seconds": 0.64,
+      "meanDb": -12.2,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.513,
+      "transcript": "Hello?",
+      "heardLanguage": "en",
+      "title": "Hello?",
+      "kind": "speech",
+      "vibes": [
+        "awkward"
+      ],
+      "moments": [
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A voice calling \"Hello?\" into the void.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Hello?"
+    },
+    {
+      "id": "m326ebf30",
+      "hash": "326ebf301a23",
+      "file": "horse-sound.mp3",
+      "aliases": [],
+      "seconds": 2.99,
+      "meanDb": -21.6,
+      "maxDb": -5.8,
+      "offset": 0,
+      "gain": 1.514,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Horse",
+      "kind": "sfx",
+      "vibes": [
+        "silly"
+      ],
+      "moments": [
+        "general"
+      ],
+      "levels": [
+        "gentle"
+      ],
+      "description": "A horse neighing.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m71cf7e00",
+      "hash": "71cf7e00defc",
+      "file": "how-the-fuck-is-this-good.mp3",
+      "aliases": [],
+      "seconds": 1.52,
+      "meanDb": -15.9,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.785,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "How the f*** is this good",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m6c22e70b",
+      "hash": "6c22e70b1f46",
+      "file": "hue-hue-hue-metal-sonic-plush.mp3",
+      "aliases": [],
+      "seconds": 7.59,
+      "meanDb": -17.2,
+      "maxDb": -4.6,
+      "offset": 0.24,
+      "gain": 0.912,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Hue hue hue",
+      "kind": "mixed",
+      "vibes": [
+        "mocking",
+        "silly"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A goofy \"hue hue hue\" laugh.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mc87196a3",
+      "hash": "c87196a3a4d9",
+      "file": "i-already-told-you-no.mp3",
+      "aliases": [],
+      "seconds": 1.34,
+      "meanDb": -15.6,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.759,
+      "transcript": "I already told you no.",
+      "heardLanguage": "en",
+      "title": "I already told you no",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "angry"
+      ],
+      "moments": [
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A firm \"I already told you no.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I already told you no."
+    },
+    {
+      "id": "md09951ae",
+      "hash": "d09951aec8c1",
+      "file": "i-don-t-give-a-damn.mp3",
+      "aliases": [],
+      "seconds": 1.61,
+      "meanDb": -26.4,
+      "maxDb": -11.7,
+      "offset": 0,
+      "gain": 2.512,
+      "transcript": "I don't give a damn.",
+      "heardLanguage": "en",
+      "title": "I don't give a damn",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A dismissive \"I don't give a damn.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I don't give a damn."
+    },
+    {
+      "id": "m3e3f7389",
+      "hash": "3e3f7389ca0f",
+      "file": "i-got-this-clear.mp3",
+      "aliases": [],
+      "seconds": 1.09,
+      "meanDb": -17.5,
+      "maxDb": -4.7,
+      "offset": 0.12,
+      "gain": 0.944,
+      "transcript": "I got this.",
+      "heardLanguage": "en",
+      "title": "I got this",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "dramatic"
+      ],
+      "moments": [
+        "general",
+        "panic",
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "An overconfident \"I got this.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I got this."
+    },
+    {
+      "id": "m03c6fa84",
+      "hash": "03c6fa844a35",
+      "file": "i-hate-you-guys-eric-cartman.mp3",
+      "aliases": [],
+      "seconds": 11.16,
+      "meanDb": -35.8,
+      "maxDb": -17.5,
+      "offset": 0,
+      "gain": 2.512,
+      "transcript": "",
+      "heardLanguage": "tr",
+      "title": "I hate you guys (Cartman)",
+      "kind": "speech",
+      "vibes": [
+        "angry",
+        "dramatic"
+      ],
+      "moments": [
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "Cartman storming off: \"I hate you guys.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I hate you guys!"
+    },
+    {
+      "id": "m5bb6960e",
+      "hash": "5bb6960e832a",
+      "file": "i-m-asking-if-you-know-how-it-got-busted.mp3",
+      "aliases": [],
+      "seconds": 1.94,
+      "meanDb": -18.8,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "I'm asking if you know how it got busted.",
+      "heardLanguage": "en",
+      "title": "How did it get busted?",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "An interrogation: \"I'm asking if you know how it got busted.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I'm asking if you know how it got busted."
+    },
+    {
+      "id": "m75694339",
+      "hash": "75694339065c",
+      "file": "i-m-losing-my-patience-with-you-man.mp3",
+      "aliases": [],
+      "seconds": 1.65,
+      "meanDb": -16.8,
+      "maxDb": -0.2,
+      "offset": 0,
+      "gain": 0.871,
+      "transcript": "I'm losing my patience with you, man.",
+      "heardLanguage": "en",
+      "title": "Losing my patience",
+      "kind": "speech",
+      "vibes": [
+        "angry",
+        "sarcastic"
+      ],
+      "moments": [
+        "silence",
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "An irritated \"I'm losing my patience with you, man.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I'm losing my patience with you, man."
+    },
+    {
+      "id": "mcf462e1f",
+      "hash": "cf462e1fe70b",
+      "file": "i-m-not-sure-that-s-the-best-idea.mp3",
+      "aliases": [],
+      "seconds": 2.05,
+      "meanDb": -17.4,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "I'm not sure that's the best idea.",
+      "heardLanguage": "en",
+      "title": "Not the best idea",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "awkward"
+      ],
+      "moments": [
+        "panic",
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A doubtful \"I'm not sure that's the best idea.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I'm not sure that's the best idea."
+    },
+    {
+      "id": "mab451775",
+      "hash": "ab4517759c3b",
+      "file": "i-m-sorry (1).mp3",
+      "aliases": [],
+      "seconds": 0.77,
+      "meanDb": -18.2,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.902,
+      "transcript": "I'm sorry.",
+      "heardLanguage": "en",
+      "title": "I'm sorry",
+      "kind": "speech",
+      "vibes": [
+        "awkward",
+        "sad"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "gentle"
+      ],
+      "description": "A quick \"I'm sorry.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I'm sorry."
+    },
+    {
+      "id": "m6b0ff540",
+      "hash": "6b0ff540bb5d",
+      "file": "i-m-sorry-that-was-rude-of-me.mp3",
+      "aliases": [],
+      "seconds": 1.5,
+      "meanDb": -17.3,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.891,
+      "transcript": "I'm sorry that was rude of me.",
+      "heardLanguage": "en",
+      "title": "That was rude of me",
+      "kind": "speech",
+      "vibes": [
+        "awkward",
+        "sarcastic"
+      ],
+      "moments": [
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A fake apology: \"I'm sorry, that was rude of me.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I'm sorry that was rude of me."
+    },
+    {
+      "id": "m3dd69fdb",
+      "hash": "3dd69fdbd6a5",
+      "file": "i-m-sorry.mp3",
+      "aliases": [],
+      "seconds": 0.7,
+      "meanDb": -20.3,
+      "maxDb": -4.6,
+      "offset": 0,
+      "gain": 1.303,
+      "transcript": "I'm sorry.",
+      "heardLanguage": "en",
+      "title": "I'm sorry (2)",
+      "kind": "speech",
+      "vibes": [
+        "awkward",
+        "sad"
+      ],
+      "moments": [
+        "crash"
+      ],
+      "levels": [
+        "gentle"
+      ],
+      "description": "Another quick \"I'm sorry.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "I'm sorry."
+    },
+    {
+      "id": "m83e673c9",
+      "hash": "83e673c9cdc7",
+      "file": "indian-song.mp3",
+      "aliases": [],
+      "seconds": 7.01,
+      "meanDb": -16.7,
+      "maxDb": 0,
+      "offset": 0.44,
+      "gain": 0.861,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Indian song",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m0f9c9015",
+      "hash": "0f9c901523bb",
+      "file": "is-dead.mp3",
+      "aliases": [],
+      "seconds": 1.16,
+      "meanDb": -14.8,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.692,
+      "transcript": "Sdad",
+      "heardLanguage": "pt",
+      "title": "Is dead",
+      "kind": "speech",
+      "vibes": [
+        "dramatic",
+        "sad"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A short \"...is dead.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "...is dead."
+    },
+    {
+      "id": "mecf31f86",
+      "hash": "ecf31f866224",
+      "file": "it-can-happen.mp3",
+      "aliases": [],
+      "seconds": 1.09,
+      "meanDb": -20.9,
+      "maxDb": -3.8,
+      "offset": 0,
+      "gain": 1.38,
+      "transcript": "I It can happen.",
+      "heardLanguage": "de",
+      "title": "It can happen",
+      "kind": "speech",
+      "vibes": [
+        "calm",
+        "sarcastic"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle"
+      ],
+      "description": "A consoling \"It can happen.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "It can happen."
+    },
+    {
+      "id": "m11ed1964",
+      "hash": "11ed19645cee",
+      "file": "it-s-been-a-long-time.mp3",
+      "aliases": [],
+      "seconds": 2.07,
+      "meanDb": -18,
+      "maxDb": -0.8,
+      "offset": 0,
+      "gain": 0.977,
+      "transcript": "It's been a long time.",
+      "heardLanguage": "en",
+      "title": "It's been a long time",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic",
+        "dramatic"
+      ],
+      "moments": [
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A wistful \"It's been a long time.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "It's been a long time."
+    },
+    {
+      "id": "m190a6518",
+      "hash": "190a65184072",
+      "file": "jay-you-gotta-move_yhj6mX1.mp3",
+      "aliases": [],
+      "seconds": 2.36,
+      "meanDb": -16.4,
+      "maxDb": -2.5,
+      "offset": 0.09,
+      "gain": 0.832,
+      "transcript": "",
+      "heardLanguage": "es",
+      "title": "You gotta move",
+      "kind": "speech",
+      "vibes": [
+        "panic"
+      ],
+      "moments": [
+        "panic",
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "An urgent \"You gotta move!\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "You gotta move!"
+    },
+    {
+      "id": "m5b921f98",
+      "hash": "5b921f987614",
+      "file": "jesus.mp3",
+      "aliases": [],
+      "seconds": 0.74,
+      "meanDb": -14.8,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.692,
+      "transcript": "Jesus.",
+      "heardLanguage": "en",
+      "title": "Jesus.",
+      "kind": "speech",
+      "vibes": [
+        "shocked"
+      ],
+      "moments": [
+        "crash",
+        "scream"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A shocked \"Jesus.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Jesus."
+    },
+    {
+      "id": "mcd47805f",
+      "hash": "cd47805f398d",
+      "file": "jjba-pillar-men2 (1).mp3",
+      "aliases": [
+        "jjba-pillar-men2.mp3"
+      ],
+      "seconds": 13.08,
+      "meanDb": -12,
+      "maxDb": 0,
+      "offset": 0.12,
+      "gain": 0.501,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Pillar Men theme",
+      "kind": "music",
+      "vibes": [
+        "dramatic",
+        "triumphant"
+      ],
+      "moments": [
+        "lucky_win",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "The over-dramatic JoJo Pillar Men theme.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m01e4cd20",
+      "hash": "01e4cd203615",
+      "file": "kgf-custom-1-by-vj.mp3",
+      "aliases": [],
+      "seconds": 22.12,
+      "meanDb": -12.7,
+      "maxDb": -0.2,
+      "offset": 0,
+      "gain": 0.543,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "KGF theme",
+      "kind": "music",
+      "vibes": [
+        "dramatic",
+        "triumphant"
+      ],
+      "moments": [
+        "lucky_win",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A heroic KGF background score.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m1828da12",
+      "hash": "1828da120b34",
+      "file": "knock-it-off.mp3",
+      "aliases": [],
+      "seconds": 0.9,
+      "meanDb": -14.5,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.668,
+      "transcript": "",
+      "heardLanguage": "ja",
+      "title": "Knock it off",
+      "kind": "speech",
+      "vibes": [
+        "angry"
+      ],
+      "moments": [
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A sharp \"Knock it off.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Knock it off!"
+    },
+    {
+      "id": "mc3303369",
+      "hash": "c3303369d5b3",
+      "file": "ladle-meoww-ghop-ghop-ghop.mp3",
+      "aliases": [],
+      "seconds": 7.33,
+      "meanDb": -18.4,
+      "maxDb": -5.6,
+      "offset": 0.12,
+      "gain": 1.047,
+      "transcript": "",
+      "heardLanguage": "ru",
+      "title": "Meow ghop ghop",
+      "kind": "mixed",
+      "vibes": [
+        "silly",
+        "chaotic"
+      ],
+      "moments": [
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A silly cat \"meow ghop ghop ghop\" meme.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m01acf644",
+      "hash": "01acf6440fcf",
+      "file": "lets-go-gambling.mp3",
+      "aliases": [],
+      "seconds": 12,
+      "meanDb": -14.6,
+      "maxDb": -2.9,
+      "offset": 0,
+      "gain": 0.676,
+      "transcript": "Let's go gambling. О, ты не... О, ты не... О, ты не... О, ты не... О, ты не... Не... Ты не...",
+      "heardLanguage": "ru",
+      "title": "Let's go gambling!",
+      "kind": "speech",
+      "vibes": [
+        "chaotic",
+        "disappointed"
+      ],
+      "moments": [
+        "lucky_win",
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "\"Let's go gambling!\" followed by a string of losses.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Let's go gambling!"
+    },
+    {
+      "id": "ma5ac69f1",
+      "hash": "a5ac69f1f97c",
+      "file": "lil-jon-what.mp3",
+      "aliases": [],
+      "seconds": 1.34,
+      "meanDb": -18.4,
+      "maxDb": -0.3,
+      "offset": 0,
+      "gain": 0.923,
+      "transcript": "Вот",
+      "heardLanguage": "ru",
+      "title": "WHAT? (Lil Jon)",
+      "kind": "speech",
+      "vibes": [
+        "shocked"
+      ],
+      "moments": [
+        "crash",
+        "scream",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "Lil Jon shouting \"WHAT?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "WHAT?!"
+    },
+    {
+      "id": "m7672428c",
+      "hash": "7672428cd828",
+      "file": "love-meeeeee.mp3",
+      "aliases": [],
+      "seconds": 10.86,
+      "meanDb": -21,
+      "maxDb": -2.4,
+      "offset": 0,
+      "gain": 1.175,
+      "transcript": "Love me. Love me. Love me.",
+      "heardLanguage": "en",
+      "title": "Love me",
+      "kind": "speech",
+      "vibes": [
+        "cringe",
+        "silly"
+      ],
+      "moments": [
+        "silence",
+        "general"
+      ],
+      "levels": [
+        "spicy"
+      ],
+      "description": "A needy \"Love me, love me, love me.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Love me, love me, love me."
+    },
+    {
+      "id": "m2ca9f72f",
+      "hash": "2ca9f72fdcee",
+      "file": "maldito-traidor.mp3",
+      "aliases": [],
+      "seconds": 18.52,
+      "meanDb": -16.8,
+      "maxDb": -2.1,
+      "offset": 0.2,
+      "gain": 0.871,
+      "transcript": "Maldito traidor. Não foi o inimigo que quase me destruiu, foi quem sentava na mesma mesa que eu.",
+      "heardLanguage": "pt",
+      "title": "Maldito traidor",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "A long Spanish/Portuguese monologue (19 s): not a quick reaction.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "me825c6a4",
+      "hash": "e825c6a4c431",
+      "file": "mama-rene-baterbonia.mp3",
+      "aliases": [],
+      "seconds": 14.91,
+      "meanDb": -29.1,
+      "maxDb": -10.6,
+      "offset": 0.14,
+      "gain": 2.512,
+      "transcript": "Mama",
+      "heardLanguage": "id",
+      "title": "Mama Rene",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "md695f22e",
+      "hash": "d695f22e245f",
+      "file": "man-shut-your-flashbang.mp3",
+      "aliases": [],
+      "seconds": 5.27,
+      "meanDb": -19.9,
+      "maxDb": -4.1,
+      "offset": 0,
+      "gain": 1.245,
+      "transcript": "",
+      "heardLanguage": "tr",
+      "title": "Shut your flashbang",
+      "kind": "speech",
+      "vibes": [
+        "shocked",
+        "angry"
+      ],
+      "moments": [
+        "panic",
+        "scream"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "Someone blinded by a flashbang, yelling.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m664acd45",
+      "hash": "664acd45e4a0",
+      "file": "michael-jackson-hee-hee.mp3",
+      "aliases": [],
+      "seconds": 1.42,
+      "meanDb": -23.7,
+      "maxDb": -8.4,
+      "offset": 0.5,
+      "gain": 1.928,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Hee-hee!",
+      "kind": "speech",
+      "vibes": [
+        "silly",
+        "mocking"
+      ],
+      "moments": [
+        "general",
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "Michael Jackson's \"Hee-hee!\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Hee-hee!"
+    },
+    {
+      "id": "m662dc9fd",
+      "hash": "662dc9fd458b",
+      "file": "mlg-airhorn (1).mp3",
+      "aliases": [
+        "mlg-airhorn.mp3"
+      ],
+      "seconds": 2.96,
+      "meanDb": -14.7,
+      "maxDb": -2.4,
+      "offset": 0,
+      "gain": 0.684,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "MLG air horn",
+      "kind": "sfx",
+      "vibes": [
+        "celebration",
+        "chaotic"
+      ],
+      "moments": [
+        "lucky_win",
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "The MLG air horn.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m0d3952ee",
+      "hash": "0d3952eefea0",
+      "file": "money_2.mp3",
+      "aliases": [],
+      "seconds": 10.29,
+      "meanDb": -14.8,
+      "maxDb": 0,
+      "offset": 0.3,
+      "gain": 0.692,
+      "transcript": "",
+      "heardLanguage": "ru",
+      "title": "Money",
+      "kind": "mixed",
+      "vibes": [
+        "celebration"
+      ],
+      "moments": [
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A money / cash meme sound.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mf5d9a4c7",
+      "hash": "f5d9a4c79a45",
+      "file": "my-mommy-said-no-more-skibidi-toilet.mp3",
+      "aliases": [],
+      "seconds": 46.91,
+      "meanDb": -14.4,
+      "maxDb": 0,
+      "offset": 0.06,
+      "gain": 0.661,
+      "transcript": "My mommy said no more skibidi toilet, so I left a poo poo in her chocolate cake. This is Ohio home of the gritty and rizzlers. I'm having skibidi toilet withdrawals. I'm going insane if I don't watch episode 99. I will annihilate mankind with an hydrogen bomb. Fortnite legendary bush. Fortnite legendary scar boogie bomb. Buffing like gay ass anime transformation. I curled a pillow for 55 reps, and now I'm exhausted waiter. Can you please get me one chug jug and one grimish shake? Aiden Ross, I'm your number one fan. I want to be a Rizzler like you when I grow up. Can you please make me your prodigy to understand the quantum mechanics of Riz and the indecencies of the neurological pathways of the conscious nervous systems, justifying the moral dilemmas of man, the ultimate judgment of character based on forged principle.",
+      "heardLanguage": "en",
+      "title": "Skibidi toilet",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "A 47-second crude song: far too long and not a reaction.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "My mommy said no more skibidi toilet, so I left a poo poo in her chocolate cake. This is Ohio home of the gritty and rizzlers. I'm having skibidi toilet withdrawals. I'm going insane if I don't watch episode 99. I will annihilate mankind with an hydrogen bomb. Fortnite legendary bush. Fortnite legendary scar boogie bomb. Buffing like gay ass anime transformation. I curled a pillow for 55 reps, and now I'm exhausted waiter. Can you please get me one chug jug and one grimish shake? Aiden Ross, I'm your number one fan. I want to be a Rizzler like you when I grow up. Can you please make me your prodigy to understand the quantum mechanics of Riz and the indecencies of the neurological pathways of the conscious nervous systems, justifying the moral dilemmas of man, the ultimate judgment of character based on forged principle."
+    },
+    {
+      "id": "mf8db56d7",
+      "hash": "f8db56d71040",
+      "file": "no-no-wait-wait.mp3",
+      "aliases": [],
+      "seconds": 5.43,
+      "meanDb": -16.2,
+      "maxDb": -1.7,
+      "offset": 0,
+      "gain": 0.813,
+      "transcript": "",
+      "heardLanguage": "uk",
+      "title": "No no wait wait",
+      "kind": "speech",
+      "vibes": [
+        "panic"
+      ],
+      "moments": [
+        "panic",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy",
+        "savage"
+      ],
+      "description": "A panicked \"No, no, wait, wait!\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m35ede30c",
+      "hash": "35ede30cf844",
+      "file": "no-pt4.mp3",
+      "aliases": [],
+      "seconds": 1.27,
+      "meanDb": -23.1,
+      "maxDb": -7.9,
+      "offset": 0,
+      "gain": 1.799,
+      "transcript": "마 안녕",
+      "heardLanguage": "ko",
+      "title": "No",
+      "kind": "speech",
+      "vibes": [
+        "disappointed"
+      ],
+      "moments": [
+        "rage_quit",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A flat \"No.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "No."
+    },
+    {
+      "id": "ma1356e79",
+      "hash": "a1356e79f715",
+      "file": "no_that_would_be_your.mp3",
+      "aliases": [],
+      "seconds": 4.62,
+      "meanDb": -22.6,
+      "maxDb": -4.6,
+      "offset": 0.35,
+      "gain": 1.514,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "That would be your mother",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "A \"your mother\" burn: the guide never goes after family.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m291546d9",
+      "hash": "291546d9a49a",
+      "file": "oh-brother-this-guy-stinks_FFdigtm.mp3",
+      "aliases": [],
+      "seconds": 4.06,
+      "meanDb": -28.1,
+      "maxDb": -8.9,
+      "offset": 0.11,
+      "gain": 2.483,
+      "transcript": "Oh, brother. This guy stinks.",
+      "heardLanguage": "en",
+      "title": "Oh brother, this guy stinks",
+      "kind": "speech",
+      "vibes": [
+        "mocking",
+        "disappointed"
+      ],
+      "moments": [
+        "crash",
+        "general",
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "\"Oh, brother. This guy stinks.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Oh, brother. This guy stinks."
+    },
+    {
+      "id": "m59b7557b",
+      "hash": "59b7557b4364",
+      "file": "oh-my-god-bro-oh-hell-nah-man.mp3",
+      "aliases": [],
+      "seconds": 10.79,
+      "meanDb": -16.6,
+      "maxDb": -0.9,
+      "offset": 0.23,
+      "gain": 0.851,
+      "transcript": "",
+      "heardLanguage": "pl",
+      "title": "Oh hell nah",
+      "kind": "speech",
+      "vibes": [
+        "shocked"
+      ],
+      "moments": [
+        "crash",
+        "panic",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A disbelieving \"Oh my god bro, oh hell nah man.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Oh my god bro, oh hell nah man."
+    },
+    {
+      "id": "md58e6d68",
+      "hash": "d58e6d689c22",
+      "file": "oh-my-god-meme.mp3",
+      "aliases": [],
+      "seconds": 1.63,
+      "meanDb": -9.4,
+      "maxDb": -2,
+      "offset": 0,
+      "gain": 0.372,
+      "transcript": "ओमादात.",
+      "heardLanguage": "hi",
+      "title": "Oh my god",
+      "kind": "speech",
+      "vibes": [
+        "shocked"
+      ],
+      "moments": [
+        "crash",
+        "scream",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A shocked \"Oh my god.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Oh my god."
+    },
+    {
+      "id": "mcbac64bd",
+      "hash": "cbac64bdb0b1",
+      "file": "oh-no-meme-2020_hX2n56J.mp3",
+      "aliases": [],
+      "seconds": 9.66,
+      "meanDb": -20.8,
+      "maxDb": -3.5,
+      "offset": 0.16,
+      "gain": 1.334,
+      "transcript": "Oh, no. Oh, no. Oh, Oh, no. Oh, no. No. No. No.",
+      "heardLanguage": "en",
+      "title": "Oh no, oh no, oh no",
+      "kind": "music",
+      "vibes": [
+        "panic",
+        "disappointed"
+      ],
+      "moments": [
+        "panic",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The \"Oh no, oh no, oh no no no\" song.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m4ba2d0ba",
+      "hash": "4ba2d0ba1b25",
+      "file": "oh-no-no-no-no-laugh.mp3",
+      "aliases": [],
+      "seconds": 10.89,
+      "meanDb": -16.6,
+      "maxDb": -3.1,
+      "offset": 0.17,
+      "gain": 0.851,
+      "transcript": "Oh, no. No. No. No.",
+      "heardLanguage": "en",
+      "title": "Oh no no no (laugh)",
+      "kind": "speech",
+      "vibes": [
+        "mocking",
+        "panic"
+      ],
+      "moments": [
+        "crash",
+        "panic"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "\"Oh no, no, no\" with laughter.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Oh, no. No. No. No."
+    },
+    {
+      "id": "meac89682",
+      "hash": "eac8968200c5",
+      "file": "oh-shittings-normal.mp3",
+      "aliases": [],
+      "seconds": 1.17,
+      "meanDb": -10.1,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.403,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Oh sh*t, it's normal",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": true,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m274625e7",
+      "hash": "274625e7ec42",
+      "file": "oiia-oiia-sound.mp3",
+      "aliases": [],
+      "seconds": 5.72,
+      "meanDb": -22,
+      "maxDb": -3.5,
+      "offset": 0.45,
+      "gain": 1.334,
+      "transcript": "",
+      "heardLanguage": "vi",
+      "title": "OIIA OIIA cat",
+      "kind": "music",
+      "vibes": [
+        "silly",
+        "chaotic"
+      ],
+      "moments": [
+        "general",
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The spinning OIIA OIIA cat song.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m151b39b6",
+      "hash": "151b39b67b54",
+      "file": "one-little-pigeon-sitting-on-a-tree.mp3",
+      "aliases": [],
+      "seconds": 11.61,
+      "meanDb": -15.9,
+      "maxDb": -5.3,
+      "offset": 0,
+      "gain": 0.785,
+      "transcript": "One little pigeon sitting in a tree. The rest got shot by KFC.",
+      "heardLanguage": "en",
+      "title": "One little pigeon",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "A dark song about shooting pigeons (12 s): not a quick reaction.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "One little pigeon sitting in a tree. The rest got shot by KFC."
+    },
+    {
+      "id": "m296999ca",
+      "hash": "296999caa672",
+      "file": "oohhhhhh-get-roasted.mp3",
+      "aliases": [],
+      "seconds": 5.89,
+      "meanDb": -6.8,
+      "maxDb": 0,
+      "offset": 0.27,
+      "gain": 0.275,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Oohhh, get roasted",
+      "kind": "mixed",
+      "vibes": [
+        "mocking",
+        "celebration"
+      ],
+      "moments": [
+        "general",
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A crowd going \"Oooh\" at a burn.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Oohhh, get roasted!"
+    },
+    {
+      "id": "m092f35e1",
+      "hash": "092f35e12f31",
+      "file": "peter-griffin-you-stupid-n_FwLkIRO.mp3",
+      "aliases": [],
+      "seconds": 6.5,
+      "meanDb": -6.5,
+      "maxDb": 0,
+      "offset": 0.05,
+      "gain": 0.266,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "ja",
+      "title": "Peter Griffin insult",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "The title points to an insult with a slur: never for this app.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mb8164a03",
+      "hash": "b8164a038f50",
+      "file": "private-property.mp3",
+      "aliases": [],
+      "seconds": 8.41,
+      "meanDb": -12.9,
+      "maxDb": -0.3,
+      "offset": 0,
+      "gain": 0.556,
+      "transcript": "State. Yeah. This? Yeah. State. Hey. Hit the road, dude. This ain't no state prop. This is private property.",
+      "heardLanguage": "en",
+      "title": "This is private property",
+      "kind": "speech",
+      "vibes": [
+        "angry",
+        "sarcastic"
+      ],
+      "moments": [
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "\"Hit the road, dude. This is private property.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Hit the road, dude. This is private property."
+    },
+    {
+      "id": "m4072cc35",
+      "hash": "4072cc351a73",
+      "file": "quiet-quiet.mp3",
+      "aliases": [],
+      "seconds": 1.15,
+      "meanDb": -17.5,
+      "maxDb": -1.8,
+      "offset": 0,
+      "gain": 0.944,
+      "transcript": "Quiet. Quiet.",
+      "heardLanguage": "en",
+      "title": "Quiet, quiet",
+      "kind": "speech",
+      "vibes": [
+        "calm",
+        "sarcastic"
+      ],
+      "moments": [
+        "scream"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A hushing \"Quiet. Quiet.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Quiet. Quiet."
+    },
+    {
+      "id": "mcdbe2ef8",
+      "hash": "cdbe2ef80e9d",
+      "file": "random-mp3.mp3",
+      "aliases": [],
+      "seconds": 15.11,
+      "meanDb": -9.5,
+      "maxDb": 0,
+      "offset": 0.2,
+      "gain": 0.376,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Random mp3",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m72d1cd54",
+      "hash": "72d1cd54ebd9",
+      "file": "roaster.mp3",
+      "aliases": [],
+      "seconds": 3.08,
+      "meanDb": -11.9,
+      "maxDb": -0.5,
+      "offset": 0.21,
+      "gain": 0.495,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Roaster",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m9bfedb61",
+      "hash": "9bfedb615b7f",
+      "file": "romanceeeeeeeeeeeeee.mp3",
+      "aliases": [],
+      "seconds": 5.81,
+      "meanDb": -18,
+      "maxDb": -1,
+      "offset": 0,
+      "gain": 1,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Romance music",
+      "kind": "music",
+      "vibes": [
+        "cringe",
+        "awkward"
+      ],
+      "moments": [
+        "silence",
+        "general"
+      ],
+      "levels": [
+        "spicy"
+      ],
+      "description": "Over-the-top romantic music.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "ma1d57f79",
+      "hash": "a1d57f79cd26",
+      "file": "run-vine-sound-effect.mp3",
+      "aliases": [],
+      "seconds": 8.25,
+      "meanDb": -9.2,
+      "maxDb": 0,
+      "offset": 0.15,
+      "gain": 0.363,
+      "transcript": "Run.",
+      "heardLanguage": "en",
+      "title": "Run! (vine)",
+      "kind": "mixed",
+      "vibes": [
+        "panic",
+        "dramatic"
+      ],
+      "moments": [
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The dramatic \"Run.\" vine.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Run."
+    },
+    {
+      "id": "mc7aa64eb",
+      "hash": "c7aa64ebeba9",
+      "file": "s-3-crying-baby.mp3",
+      "aliases": [],
+      "seconds": 3.25,
+      "meanDb": -11.6,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.479,
+      "transcript": "",
+      "heardLanguage": "ru",
+      "title": "Crying baby",
+      "kind": "sfx",
+      "vibes": [
+        "sad",
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A baby wailing.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m0f73ff17",
+      "hash": "0f73ff1781a7",
+      "file": "sad-meow-song.mp3",
+      "aliases": [],
+      "seconds": 25.03,
+      "meanDb": -16.1,
+      "maxDb": -3.2,
+      "offset": 0,
+      "gain": 0.804,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Sad meow song",
+      "kind": "music",
+      "vibes": [
+        "sad"
+      ],
+      "moments": [
+        "rage_quit",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A sad, slow cat-meow song.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m10a6d447",
+      "hash": "10a6d4476c49",
+      "file": "shut-your-f-mouth-speed-up.mp3",
+      "aliases": [],
+      "seconds": 0.91,
+      "meanDb": -17.4,
+      "maxDb": -3.1,
+      "offset": 0,
+      "gain": 0.933,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Shut your f*** mouth",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "Strong swearing: off for streams. Enable by hand if you want it for savage roasts. It is also aggressive at the person.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m3ed18398",
+      "hash": "3ed18398dbec",
+      "file": "sideral-risa.mp3",
+      "aliases": [],
+      "seconds": 10.62,
+      "meanDb": -14.2,
+      "maxDb": -0.4,
+      "offset": 0,
+      "gain": 0.646,
+      "transcript": "Oh.",
+      "heardLanguage": "en",
+      "title": "Laughing fit",
+      "kind": "mixed",
+      "vibes": [
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A long, wheezing laugh.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m064f00c3",
+      "hash": "064f00c3bfe7",
+      "file": "siren-silent-hill.mp3",
+      "aliases": [],
+      "seconds": 20.57,
+      "meanDb": -9.2,
+      "maxDb": -0.3,
+      "offset": 0.4,
+      "gain": 0.363,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Silent Hill siren",
+      "kind": "sfx",
+      "vibes": [
+        "creepy",
+        "dramatic"
+      ],
+      "moments": [
+        "silence",
+        "panic"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "The ominous Silent Hill air-raid siren.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m6c105164",
+      "hash": "6c105164f49e",
+      "file": "sonic-youre-too-slow.mp3",
+      "aliases": [],
+      "seconds": 1.54,
+      "meanDb": -12.7,
+      "maxDb": -0.6,
+      "offset": 0,
+      "gain": 0.543,
+      "transcript": "You're too slow.",
+      "heardLanguage": "en",
+      "title": "You're too slow",
+      "kind": "speech",
+      "vibes": [
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "panic",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy",
+        "savage"
+      ],
+      "description": "Sonic's \"You're too slow!\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "You're too slow."
+    },
+    {
+      "id": "mb815c6a4",
+      "hash": "b815c6a43745",
+      "file": "soundpad.mp3",
+      "aliases": [],
+      "seconds": 13.11,
+      "meanDb": -13,
+      "maxDb": -1.5,
+      "offset": 0,
+      "gain": 0.562,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Soundpad",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m66f73bb5",
+      "hash": "66f73bb5666d",
+      "file": "spiderman-meme-song.mp3",
+      "aliases": [],
+      "seconds": 12.4,
+      "meanDb": -15.1,
+      "maxDb": -0.8,
+      "offset": 0.13,
+      "gain": 0.716,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Spider-Man meme song",
+      "kind": "music",
+      "vibes": [
+        "silly"
+      ],
+      "moments": [
+        "general",
+        "lucky_win"
+      ],
+      "levels": [
+        "spicy"
+      ],
+      "description": "The goofy Spider-Man meme song.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m61488649",
+      "hash": "614886495bd5",
+      "file": "spongebob-fail (1).mp3",
+      "aliases": [
+        "spongebob-fail.mp3"
+      ],
+      "seconds": 3.38,
+      "meanDb": -14.7,
+      "maxDb": -0.2,
+      "offset": 0,
+      "gain": 0.684,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "SpongeBob fail",
+      "kind": "music",
+      "vibes": [
+        "disappointed",
+        "silly"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The SpongeBob failure tune.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m9b01e3cf",
+      "hash": "9b01e3cf1d0b",
+      "file": "stardust-music-sounds-better-with-you.mp3",
+      "aliases": [],
+      "seconds": 21.1,
+      "meanDb": -10.6,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.427,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Music Sounds Better With You",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "A 21-second song with no reaction moment.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mcd46c85e",
+      "hash": "cd46c85e3c0a",
+      "file": "stewie-crying.mp3",
+      "aliases": [],
+      "seconds": 4.49,
+      "meanDb": -15.7,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.767,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Stewie crying",
+      "kind": "mixed",
+      "vibes": [
+        "sad",
+        "mocking"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "Stewie Griffin crying.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m4f3b73f8",
+      "hash": "4f3b73f893de",
+      "file": "studio-audience-awwww-sound-fx.mp3",
+      "aliases": [],
+      "seconds": 2.97,
+      "meanDb": -22.1,
+      "maxDb": -2.3,
+      "offset": 0.35,
+      "gain": 1.161,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Audience awww",
+      "kind": "sfx",
+      "vibes": [
+        "sad",
+        "sarcastic"
+      ],
+      "moments": [
+        "crash",
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle"
+      ],
+      "description": "A studio audience going \"awww\".",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m6444e719",
+      "hash": "6444e7192dd9",
+      "file": "sudden-stop-tindeck.mp3",
+      "aliases": [],
+      "seconds": 1.56,
+      "meanDb": -21.2,
+      "maxDb": -2.7,
+      "offset": 0.26,
+      "gain": 1.216,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "Sudden stop",
+      "kind": "sfx",
+      "vibes": [
+        "awkward"
+      ],
+      "moments": [
+        "silence",
+        "crash"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A sudden stop, like the music cutting out.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m659ee7c0",
+      "hash": "659ee7c0ce5c",
+      "file": "sure.mp3",
+      "aliases": [],
+      "seconds": 0.58,
+      "meanDb": -17.6,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.891,
+      "transcript": "小",
+      "heardLanguage": "ja",
+      "title": "Sure",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "general",
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A sarcastic \"Sure.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Sure."
+    },
+    {
+      "id": "m38de167b",
+      "hash": "38de167b5a21",
+      "file": "suuuuuuuuuuuuu.mp3",
+      "aliases": [],
+      "seconds": 1.56,
+      "meanDb": -23.9,
+      "maxDb": -12.5,
+      "offset": 0,
+      "gain": 1.972,
+      "transcript": "",
+      "heardLanguage": "ja",
+      "title": "SIUUU",
+      "kind": "speech",
+      "vibes": [
+        "celebration",
+        "triumphant"
+      ],
+      "moments": [
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy",
+        "savage"
+      ],
+      "description": "Ronaldo's \"SIUUU\" celebration.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "SIUUU!"
+    },
+    {
+      "id": "mc9772732",
+      "hash": "c97727326640",
+      "file": "talk-to-you-later.mp3",
+      "aliases": [],
+      "seconds": 0.98,
+      "meanDb": -15,
+      "maxDb": -0.2,
+      "offset": 0,
+      "gain": 0.708,
+      "transcript": "Talk to you later.",
+      "heardLanguage": "en",
+      "title": "Talk to you later",
+      "kind": "speech",
+      "vibes": [
+        "awkward"
+      ],
+      "moments": [
+        "rage_quit"
+      ],
+      "levels": [
+        "gentle"
+      ],
+      "description": "A quick \"Talk to you later.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Talk to you later."
+    },
+    {
+      "id": "m6c9a88a3",
+      "hash": "6c9a88a319cc",
+      "file": "the-bluetooth-device-its-connected-succesfull.mp3",
+      "aliases": [],
+      "seconds": 4.27,
+      "meanDb": -7.6,
+      "maxDb": 0,
+      "offset": 0.29,
+      "gain": 0.302,
+      "transcript": "The Bluetooth device is connected successfully.",
+      "heardLanguage": "en",
+      "title": "Bluetooth connected",
+      "kind": "speech",
+      "vibes": [
+        "silly"
+      ],
+      "moments": [
+        "silence",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "The \"Bluetooth device is connected successfully\" voice: brain back online.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "The Bluetooth device is connected successfully."
+    },
+    {
+      "id": "m4c379ade",
+      "hash": "4c379ade4430",
+      "file": "this-mf-just-got-roasted.mp3",
+      "aliases": [],
+      "seconds": 8.76,
+      "meanDb": -5.9,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.248,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "en",
+      "title": "Got roasted (insults)",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "Insults appearance (\"fat bald...\") and calls the person subhuman: never for this app.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "mb8183034",
+      "hash": "b8183034629b",
+      "file": "tmpauxfo4ff.mp3",
+      "aliases": [],
+      "seconds": 27.93,
+      "meanDb": -8.3,
+      "maxDb": 0,
+      "offset": 0.28,
+      "gain": 0.327,
+      "transcript": "Music.",
+      "heardLanguage": "en",
+      "title": "Untitled music",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Music."
+    },
+    {
+      "id": "m6d0c772a",
+      "hash": "6d0c772aa1aa",
+      "file": "tom-and-jerry-scream.mp3",
+      "aliases": [],
+      "seconds": 2.84,
+      "meanDb": -16,
+      "maxDb": -4.9,
+      "offset": 0,
+      "gain": 0.794,
+      "transcript": "",
+      "heardLanguage": "vi",
+      "title": "Tom and Jerry scream",
+      "kind": "sfx",
+      "vibes": [
+        "chaotic"
+      ],
+      "moments": [
+        "scream",
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "Tom's famous scream.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m1402a14b",
+      "hash": "1402a14b371d",
+      "file": "uwu-hannah.mp3",
+      "aliases": [],
+      "seconds": 1.02,
+      "meanDb": -24,
+      "maxDb": -6.5,
+      "offset": 0.16,
+      "gain": 1.884,
+      "transcript": "え",
+      "heardLanguage": "ja",
+      "title": "UwU",
+      "kind": "speech",
+      "vibes": [
+        "cringe"
+      ],
+      "moments": [
+        "general"
+      ],
+      "levels": [
+        "spicy"
+      ],
+      "description": "A cringey \"uwu\".",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "uwu"
+    },
+    {
+      "id": "m8cc5da43",
+      "hash": "8cc5da43841f",
+      "file": "victory_6.mp3",
+      "aliases": [],
+      "seconds": 1.4,
+      "meanDb": -17.7,
+      "maxDb": -3.8,
+      "offset": 0,
+      "gain": 0.966,
+      "transcript": "",
+      "heardLanguage": "es",
+      "title": "Victory",
+      "kind": "music",
+      "vibes": [
+        "celebration",
+        "triumphant"
+      ],
+      "moments": [
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A short victory jingle.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m4958b49e",
+      "hash": "4958b49efacf",
+      "file": "violin-screech-meme.mp3",
+      "aliases": [],
+      "seconds": 3.97,
+      "meanDb": -20.8,
+      "maxDb": -4.6,
+      "offset": 0.16,
+      "gain": 1.38,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Violin screech",
+      "kind": "music",
+      "vibes": [
+        "shocked",
+        "creepy"
+      ],
+      "moments": [
+        "crash",
+        "panic",
+        "scream"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A shrill horror-movie violin screech.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m5d336580",
+      "hash": "5d33658045e5",
+      "file": "wee-weee-weee.mp3",
+      "aliases": [],
+      "seconds": 9.68,
+      "meanDb": -12.6,
+      "maxDb": -0.2,
+      "offset": 0.08,
+      "gain": 0.537,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "es",
+      "title": "Wee weee weee",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "The Spanish line means \"I'm going to kill myself\": never for this app.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "ma8b61690",
+      "hash": "a8b6169029fd",
+      "file": "what-do-you-mean.mp3",
+      "aliases": [],
+      "seconds": 0.66,
+      "meanDb": -15.3,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.733,
+      "transcript": "",
+      "heardLanguage": "hi",
+      "title": "What do you mean?",
+      "kind": "speech",
+      "vibes": [
+        "awkward"
+      ],
+      "moments": [
+        "general",
+        "silence"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A confused \"What do you mean?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "What do you mean?"
+    },
+    {
+      "id": "m765a13d9",
+      "hash": "765a13d92005",
+      "file": "what-is-that-caseoh.mp3",
+      "aliases": [],
+      "seconds": 2.24,
+      "meanDb": -19.5,
+      "maxDb": -10,
+      "offset": 0,
+      "gain": 1.189,
+      "transcript": "To jest nied",
+      "heardLanguage": "pl",
+      "title": "What is that? (CaseOh)",
+      "kind": "speech",
+      "vibes": [
+        "shocked",
+        "disappointed"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "CaseOh's disgusted \"What is that?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "What is that?"
+    },
+    {
+      "id": "m2a4e0bfe",
+      "hash": "2a4e0bfe17df",
+      "file": "what-s-going-on-guys.mp3",
+      "aliases": [],
+      "seconds": 1.26,
+      "meanDb": -16.1,
+      "maxDb": -0.1,
+      "offset": 0,
+      "gain": 0.804,
+      "transcript": "What's going on, guys?",
+      "heardLanguage": "en",
+      "title": "What's going on, guys?",
+      "kind": "speech",
+      "vibes": [
+        "awkward"
+      ],
+      "moments": [
+        "silence",
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A confused \"What's going on, guys?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "What's going on, guys?"
+    },
+    {
+      "id": "m91eab848",
+      "hash": "91eab8487906",
+      "file": "what-the-hell-meme-sound-effect.mp3",
+      "aliases": [],
+      "seconds": 7.65,
+      "meanDb": -15.5,
+      "maxDb": 0,
+      "offset": 0.08,
+      "gain": 0.75,
+      "transcript": "",
+      "heardLanguage": "de",
+      "title": "What the hell",
+      "kind": "mixed",
+      "vibes": [
+        "shocked"
+      ],
+      "moments": [
+        "crash",
+        "scream"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A shocked \"What the hell?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "What the hell?"
+    },
+    {
+      "id": "me0a2f11a",
+      "hash": "e0a2f11aadb0",
+      "file": "when-you-roast-someone.mp3",
+      "aliases": [],
+      "seconds": 5.64,
+      "meanDb": -12,
+      "maxDb": -2,
+      "offset": 0.05,
+      "gain": 0.501,
+      "transcript": "",
+      "heardLanguage": "id",
+      "title": "When you roast someone",
+      "kind": "mixed",
+      "vibes": [
+        "mocking",
+        "celebration"
+      ],
+      "moments": [
+        "general"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A \"roasted\" reaction sound.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m402bdc07",
+      "hash": "402bdc073552",
+      "file": "whistle_BBvcaZ1.mp3",
+      "aliases": [],
+      "seconds": 1.22,
+      "meanDb": -10.4,
+      "maxDb": -0.2,
+      "offset": 0,
+      "gain": 0.417,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Whistle",
+      "kind": "sfx",
+      "vibes": [
+        "silly"
+      ],
+      "moments": [
+        "general",
+        "lucky_win"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A quick whistle.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m6d2b6df2",
+      "hash": "6d2b6df2a729",
+      "file": "why-are-u-gae.mp3",
+      "aliases": [],
+      "seconds": 2.4,
+      "meanDb": -15.3,
+      "maxDb": -0.6,
+      "offset": 0,
+      "gain": 0.733,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "fr",
+      "title": "Why are you gay",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "A homophobic meme: never for this app.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m03f7e8e2",
+      "hash": "03f7e8e26a4a",
+      "file": "y2mate_aRsvz4g.mp3",
+      "aliases": [],
+      "seconds": 3.04,
+      "meanDb": -11.6,
+      "maxDb": 0,
+      "offset": 0.47,
+      "gain": 0.479,
+      "transcript": "",
+      "heardLanguage": "en",
+      "title": "Untitled clip",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": true,
+      "enabled": false,
+      "note": "Could not tell what this is from its name and transcript: listen to it, then tag and enable it by hand.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m88ed2580",
+      "hash": "88ed2580d396",
+      "file": "yeah-boiii-i-i-i.mp3",
+      "aliases": [],
+      "seconds": 8.11,
+      "meanDb": -10.8,
+      "maxDb": 0,
+      "offset": 0,
+      "gain": 0.437,
+      "transcript": "Yeah, boy.",
+      "heardLanguage": "en",
+      "title": "Yeah boiii",
+      "kind": "speech",
+      "vibes": [
+        "celebration",
+        "triumphant"
+      ],
+      "moments": [
+        "lucky_win"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "Flavor Flav's \"Yeaaah boiii!\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "Yeaaah boiii!"
+    },
+    {
+      "id": "m84ab72a0",
+      "hash": "84ab72a09e42",
+      "file": "you-stupid.mp3",
+      "aliases": [],
+      "seconds": 1.04,
+      "meanDb": -19.1,
+      "maxDb": -1.5,
+      "offset": 0,
+      "gain": 1.059,
+      "transcript": "[not stored: marked unsafe]",
+      "heardLanguage": "es",
+      "title": "You stupid",
+      "kind": "mixed",
+      "vibes": [],
+      "moments": [],
+      "levels": [],
+      "description": "",
+      "roastable": false,
+      "safe": false,
+      "enabled": false,
+      "note": "Calls the person stupid: the guide never insults intelligence.",
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": ""
+    },
+    {
+      "id": "m1d4d1fb4",
+      "hash": "1d4d1fb4066e",
+      "file": "you-understand.mp3",
+      "aliases": [],
+      "seconds": 1,
+      "meanDb": -11.7,
+      "maxDb": -0.4,
+      "offset": 0,
+      "gain": 0.484,
+      "transcript": "You understand?",
+      "heardLanguage": "en",
+      "title": "You understand?",
+      "kind": "speech",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "crash",
+        "general"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "A stern \"You understand?\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "You understand?"
+    },
+    {
+      "id": "m794e14e5",
+      "hash": "794e14e571ca",
+      "file": "youjustgotroasted.mp3",
+      "aliases": [],
+      "seconds": 2.09,
+      "meanDb": -15.2,
+      "maxDb": -4.1,
+      "offset": 0,
+      "gain": 0.724,
+      "transcript": "",
+      "heardLanguage": "uk",
+      "title": "You just got roasted",
+      "kind": "mixed",
+      "vibes": [
+        "mocking"
+      ],
+      "moments": [
+        "general",
+        "crash"
+      ],
+      "levels": [
+        "spicy",
+        "savage"
+      ],
+      "description": "A \"you just got roasted\" sting.",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "You just got roasted!"
+    },
+    {
+      "id": "m6d4a148a",
+      "hash": "6d4a148af5ab",
+      "file": "youre-taking-too-long.mp3",
+      "aliases": [],
+      "seconds": 2.01,
+      "meanDb": -21.3,
+      "maxDb": -14.4,
+      "offset": 0.06,
+      "gain": 1.462,
+      "transcript": "Dia tidak punya uang.",
+      "heardLanguage": "id",
+      "title": "You're taking too long",
+      "kind": "mixed",
+      "vibes": [
+        "sarcastic"
+      ],
+      "moments": [
+        "silence",
+        "panic"
+      ],
+      "levels": [
+        "gentle",
+        "spicy"
+      ],
+      "description": "An impatient \"You're taking too long.\"",
+      "roastable": true,
+      "safe": true,
+      "enabled": true,
+      "taggedBy": "review of name and transcript (not listened to)",
+      "quote": "You're taking too long."
+    }
+  ],
+  "reviewedAt": "2026-12-05T00:00:46.297Z"
+}

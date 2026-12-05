@@ -41,6 +41,7 @@ const el = {
   sessionStats: $('sessionStats'), cast: $('cast'), voiceHint: $('voiceHint'),
   speaker: $('speaker'), speakerAv: $('speakerAv'), speakerName: $('speakerName'),
   mixLine: $('mixLine'), layersToggle: $('layersToggle'), layersHint: $('layersHint'),
+  memeBlock: $('memeBlock'), memeSeg: $('memeSeg'), memeHint: $('memeHint'),
 };
 
 // localStorage can be blocked (private windows), so every use is wrapped.
@@ -60,6 +61,9 @@ const state = {
   character: store.get('rc_character') || 'auto', // who speaks: 'auto' lets the moment decide
   hue: 36, // colour of the speaking character (the ring, the glow, the last word)
   layers: store.get('rc_layers') !== '0', // Stage 2: sound layers on (default) or just the single reaction
+  memeMix: ['off', 'some', 'mostly'].includes(store.get('rc_memes')) ? store.get('rc_memes') : 'mostly', // your sound clips
+  memesAvailable: false, // set from /api/health: are any clips catalogued and enabled?
+  memeCount: 0,
   byMoment: {}, // which character Auto uses for each moment type (from /api/cast)
   partners: {}, // who each character plays off in a duet (from /api/cast)
   testMode: store.get('rc_test') === '1',
@@ -98,6 +102,9 @@ audio.preload = 'auto';
 let ctx = null;
 let playAnalyser = null;
 let mixer = null; // plays the sound bank layers (mixer.js)
+const memeAudio = new Audio(); // plays clips from your sounds folder
+memeAudio.preload = 'auto';
+let memeGain = null;
 
 function ensureAudioContext() {
   if (!ctx) {
@@ -110,6 +117,9 @@ function ensureAudioContext() {
     src.connect(playAnalyser);
     playAnalyser.connect(ctx.destination);
     mixer = new Mixer(ctx, playAnalyser);
+    // your sound clips stream through their own element, with a per-clip loudness, into the same ring
+    memeGain = ctx.createGain();
+    ctx.createMediaElementSource(memeAudio).connect(memeGain).connect(playAnalyser);
   }
   if (ctx.state === 'suspended') ctx.resume();
 }
@@ -249,6 +259,19 @@ function setLayers(on) {
 }
 el.layersToggle.addEventListener('change', () => setLayers(el.layersToggle.checked));
 setLayers(state.layers);
+
+// "Meme sounds": how often a roast is one of your clips instead of an AI voice.
+const MEME_INDEX = { off: 0, some: 1, mostly: 2 };
+function setMemeMix(mix) {
+  state.memeMix = mix;
+  store.set('rc_memes', mix);
+  el.memeSeg.style.setProperty('--i', MEME_INDEX[mix]);
+  el.memeSeg.querySelectorAll('input').forEach((i) => { i.checked = i.value === mix; });
+  const n = state.memeCount;
+  el.memeHint.textContent = mix === 'off' ? 'AI roasts only.'
+    : `${mix === 'mostly' ? 'About 3 in 4' : 'About 1 in 3'} roasts are one of your ${n} clips; AI roasts set one up.`;
+}
+el.memeSeg.addEventListener('change', (e) => setMemeMix(e.target.value));
 updateCount();
 
 // ---------- roast flow ----------
@@ -295,15 +318,114 @@ function renderSegments(segments) {
 
 // Show a roast (live, replayed or from the history) in the right shape.
 function showRoast(item) {
+  if (item.clip) { showClip(item.clip); return; }
   if (item.segments && item.segments.length > 1) { renderSegments(item.segments); return; }
   el.roast.classList.remove('duet');
   renderRoast(item.text);
+}
+
+// ---------- your sound clips as roasts ----------
+// Most of the time ("Mostly") a roast IS one of your clips, chosen to fit the moment. The rest are AI roasts
+// written to set up a matching clip, which then plays as the punchline.
+const MEME_CHANCE = { off: 0, some: 0.35, mostly: 0.75 };
+const SOUND_SPEAKER = { id: 'sound', name: 'Sound clip', icon: 'wave', hue: 200 };
+let clipTimer = 0;
+
+function stopClip(fadeMs = 250) {
+  clearTimeout(clipTimer);
+  if (!memeGain || memeAudio.paused) return;
+  memeGain.gain.setTargetAtTime(0, ctx.currentTime, fadeMs / 3000);
+  setTimeout(() => memeAudio.pause(), fadeMs + 60);
+}
+
+// The clip has finished: wait a beat and listen again (the microphone must not hear our own clip).
+function afterClip() {
+  setStage('idle', 'Idle');
+  setTimeout(() => { if (!state.busy && audio.paused && memeAudio.paused) armDetector(); }, 1000);
+}
+
+// Play a clip at its measured loudness, from its measured start, for at most its play length (then a fade).
+// Resolves when it starts (with timings); calls onDone when it is over.
+function playClip(clip, t0, onDone) {
+  ensureAudioContext();
+  detector.setEnabled(false, performance.now());
+  clearTimeout(clipTimer);
+  return new Promise((resolve) => {
+    const tStart = performance.now();
+    let started = false;
+    let finished = false;
+    const done = () => { if (finished) return; finished = true; clearTimeout(clipTimer); onDone?.(); };
+    memeGain.gain.cancelScheduledValues(ctx.currentTime);
+    memeGain.gain.value = clip.gain ?? 1;
+    memeAudio.onplaying = () => {
+      if (started) return;
+      started = true;
+      const now = performance.now();
+      setStage('speaking', 'Sound');
+      clipTimer = setTimeout(() => { stopClip(300); setTimeout(done, 380); }, clip.playSeconds * 1000);
+      resolve({ voiceMs: now - tStart, roastStartMs: now - t0 });
+    };
+    memeAudio.onended = done;
+    memeAudio.onerror = () => { done(); if (!started) resolve(null); };
+    memeAudio.src = clip.offset ? `${clip.url}#t=${clip.offset}` : clip.url; // skip the silence at the start
+    memeAudio.play().catch(() => { done(); if (!started) resolve(null); });
+  });
+}
+
+// Show a clip on the stage: its name, and what it says.
+function showClip(clip) {
+  el.roast.classList.remove('duet');
+  el.roast.innerHTML = '';
+  const t = document.createElement('p');
+  t.className = 'clip-title';
+  t.textContent = clip.title;
+  el.roast.appendChild(t);
+  if (clip.quote) {
+    const q = document.createElement('p');
+    q.className = 'clip-quote';
+    q.textContent = `“${clip.quote}”`;
+    el.roast.appendChild(q);
+  }
+}
+
+// A roast that is just a clip: ask the server which clip fits, then play it.
+async function memeRoast({ t0, auto, moment, momentType, shownMoment, transcript }) {
+  setStage('writing', 'Finding a sound');
+  const r = await post('/api/meme', { moment, momentType, transcript, level: state.level, sessionId: state.sessionId });
+  const clip = r.clip;
+  showClip(clip);
+  $('takes').hidden = true;
+  showSpeaker(SOUND_SPEAKER);
+  el.mixLine.innerHTML = '';
+  const step = document.createElement('span');
+  step.className = 'mix-step mix-sfx';
+  step.textContent = `Sound: ${clip.title}${r.by === 'ai' ? ' (picked for what was said)' : ''}`;
+  el.mixLine.appendChild(step);
+  el.mixLine.hidden = false;
+  setStat(el.statWrite, el.vWrite, r.pickMs, grade(r.pickMs, 800, 1500));
+  el.replayBtn.disabled = false;
+  el.copyBtn.disabled = false;
+  state.current = { id: r.id, text: `Sound: ${clip.title}`, level: state.level, moment: shownMoment, momentType, clip, character: SOUND_SPEAKER };
+  const t = await playClip(clip, t0, afterClip);
+  if (!t) { toast('That clip could not play.'); return; }
+  setStat(el.statVoice, el.vVoice, t.voiceMs, grade(t.voiceMs, 400, 1000));
+  setStat(el.statFirst, el.vFirst, t.roastStartMs, grade(t.roastStartMs));
+  el.budgetBar.style.width = Math.min(100, (t.roastStartMs / (LIMIT_MS * 2)) * 100) + '%';
+  Object.assign(state.current, t, { firstSoundMs: t.roastStartMs });
+  syncStageRating(state.current);
+  addHistory(state.current);
+  log({
+    type: 'roast', id: r.id, level: state.level, mode: 'meme', meme: clip.id, memeTitle: clip.title, memeBy: r.by, memeRole: 'roast',
+    momentType, momentKind: r.type, moment: shownMoment, roast: `Sound: ${clip.title}`, detectMs: auto?.detectMs,
+    llmMs: r.pickMs, voiceMs: Math.round(t.voiceMs), roastStartMs: Math.round(t.roastStartMs), layered: false,
+  });
 }
 
 // After the roast ends, wait a beat (so the speaker tail is not heard) and listen again.
 function afterSpeak(extras = null) {
   bedHandle?.stop(250);
   bedHandle = null;
+  if (extras?.meme) { playClip(extras.meme, performance.now(), afterClip); return; } // the clip the roast set up
   let tailMs = 0;
   const sting = extras?.sting;
   const h = sting && mixer?.start(sting.id, { at: sting.at, gain: sting.gain });
@@ -356,9 +478,41 @@ async function roast(auto = null) {
   state.busy = true;
   detector.setEnabled(false, performance.now());
   ensureAudioContext(); // unlock audio inside the click
+  audio.pause();
+  stopClip(80);
+
+  const resetButton = () => {
+    el.roastBtn.disabled = false;
+    el.roastBtn.classList.remove('is-loading');
+    el.roastBtn.querySelector('.btn-label').textContent = 'Roast me';
+  };
+  const showWorking = (label) => {
+    showTrigger(typed ? null : { type: momentType, text: moment, seconds: auto.seconds });
+    el.roastBtn.disabled = true;
+    el.roastBtn.classList.add('is-loading');
+    el.roastBtn.querySelector('.btn-label').textContent = label;
+    el.rate.hidden = true;
+    [[el.statWrite, el.vWrite], [el.statVoice, el.vVoice], [el.statFirst, el.vFirst]].forEach(([n, v]) => setStat(n, v, null));
+    el.budgetBar.style.width = '0';
+  };
+
+  // YOUR SOUND CLIPS: most of the time (the "Meme sounds" setting) the roast is simply the clip that fits.
+  if (state.memesAvailable && Math.random() < (MEME_CHANCE[state.memeMix] || 0)) {
+    showWorking('Finding');
+    setStat(el.statReact, el.vReact, null);
+    try {
+      await memeRoast({ t0, auto, moment, momentType, shownMoment, transcript });
+    } catch (err) {
+      afterClip();
+      toast(err.message);
+    } finally {
+      state.busy = false;
+      resetButton();
+    }
+    return;
+  }
 
   // FAST LANE: the reaction plays before anything slow happens.
-  audio.pause();
   const soundType = soundTypeOf(momentType);
   // who will probably speak (so the interjection comes from someone else); Auto follows the moment
   const predictedMain = state.character !== 'auto' ? state.character : state.byMoment[soundType] || null;
@@ -385,6 +539,7 @@ async function roast(auto = null) {
     const r = await post('/api/roast', {
       moment, momentType, transcript, seconds: auto?.seconds, level: state.level, mode: state.mode,
       character: state.character, sessionId: state.sessionId,
+      withMeme: state.memesAvailable && state.memeMix !== 'off', // the roast sets up one of your clips
     });
     const partner = r.segments.length > 1 ? r.segments[1].character : null; // set when this roast is a duet
     showRoast({ text: r.roast, segments: r.segments });
@@ -395,13 +550,15 @@ async function roast(auto = null) {
       ? { bed: pickBed({ type: r.type, level: state.level }), sting: pickSting({ type: r.type, level: state.level, last: lastLayers }) }
       : null;
     if (extras?.sting) lastLayers.sting = extras.sting.id;
-    showMixLine(state.layers ? react?.picks || [] : null, extras, r.character, partner);
+    if (r.meme && extras) extras.sting = null; // your clip is the punchline instead of a sound effect
+    const finale = { ...(extras || {}), meme: r.meme || null };
+    showMixLine(state.layers ? react?.picks || [] : null, finale, r.character, partner);
     setStat(el.statWrite, el.vWrite, r.llmMs, grade(r.llmMs, 800, 1500));
     el.replayBtn.disabled = false;
     el.copyBtn.disabled = false;
     state.current = { id: r.id, text: r.roast, level: r.level, moment: shownMoment, momentType, llmMs: r.llmMs, character: r.character, partner, segments: r.segments };
 
-    const t = await playRoast(r.id, t0, react, extras);
+    const t = await playRoast(r.id, t0, react, finale);
     if (t) {
       setStat(el.statVoice, el.vVoice, t.voiceMs, grade(t.voiceMs, 400, 1000));
       setStat(el.statFirst, el.vFirst, t.roastStartMs, grade(t.roastStartMs));
@@ -417,9 +574,15 @@ async function roast(auto = null) {
         voiceMs: Math.round(t.voiceMs), roastStartMs: Math.round(t.roastStartMs),
         layered: state.layers,
         layers: state.layers ? [...(react?.picks || []).map((x) => x.id), extras?.bed?.id, extras?.sting?.id].filter(Boolean) : [],
+        meme: r.meme?.id, memeTitle: r.meme?.title, memeRole: r.meme ? 'setup' : undefined,
       });
     }
   } catch (err) {
+    if (state.memesAvailable) {
+      // the roast writer failed: one of your clips still answers the moment
+      react?.fadeOut();
+      try { await memeRoast({ t0, auto, moment, momentType, shownMoment, transcript }); return; } catch { /* fall through */ }
+    }
     afterSpeak();
     toast(err.message);
   } finally {
@@ -435,11 +598,12 @@ el.roastBtn.addEventListener('click', () => roast());
 // `pre` is null when Sound layers is off.
 function showMixLine(pre, extras, c, partner = null) {
   el.mixLine.innerHTML = '';
-  if (pre == null) { el.mixLine.hidden = true; return; }
+  if (pre == null && !extras?.meme) { el.mixLine.hidden = true; return; }
   const steps = [
-    ...pre.map((p) => ({ k: p.kind, t: p.label })),
+    ...(pre || []).map((p) => ({ k: p.kind, t: p.label })),
     { k: 'roast', t: `Roast: ${shortName(c.name)}${partner ? ` + ${shortName(partner.name)}` : ''}${extras?.bed ? ` over ${extras.bed.label}` : ''}` },
     ...(extras?.sting ? [{ k: 'sting', t: extras.sting.label }] : []),
+    ...(extras?.meme ? [{ k: 'sting', t: `Sound: ${extras.meme.title}` }] : []),
   ];
   for (const s of steps) {
     const sp = document.createElement('span');
@@ -497,6 +661,7 @@ function showTrigger(t) {
 el.replayBtn.addEventListener('click', async () => {
   if (!state.current) return;
   showRoast(state.current);
+  if (state.current.clip) { stopClip(60); await playClip(state.current.clip, performance.now(), afterClip); return; }
   setStage('writing', 'Loading voice');
   await playRoast(state.current.id, performance.now());
 });
@@ -577,6 +742,7 @@ function addHistory(item) {
     state.current = item;
     showRoast(item);
     syncStageRating(item);
+    if (item.clip) { stopClip(60); playClip(item.clip, performance.now(), afterClip); return; }
     playRoast(item.id, performance.now());
   });
   li.append(left, btn);
@@ -940,6 +1106,10 @@ fetch('/api/warm', { method: 'POST' }).catch(() => {});
 async function checkHealth() {
   try {
     const h = await (await fetch('/api/health', { cache: 'no-store' })).json();
+    state.memeCount = h.memes || 0;
+    state.memesAvailable = state.memeCount > 0;
+    el.memeBlock.hidden = !state.memesAvailable;
+    setMemeMix(state.memeMix);
     if (h.authorized === false) {
       el.status.dataset.state = 'bad';
       el.statusText.textContent = 'Access code needed';

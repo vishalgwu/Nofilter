@@ -13,6 +13,8 @@ import { startSpeech, getSpeech, warmSpeech, voiceName } from './speech.js';
 import { CHARACTERS, BY_MOMENT, CHARACTER_IDS, partnerOf, publicCast, resolveCharacter } from './cast.js';
 import { ACCEPTED_TYPES, LEVELS, MODES, SessionStore, countWords, resolveType } from './humor.js';
 import { isAuthorized, accessCookie, codeMatches, RateLimiter } from './guard.js';
+import { loadMemes, usable, pickMeme, rulePick, publicClip, fileForRequest, memesDir } from './memes.js';
+import { chatStream } from './llm.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLIENT_DIR = path.join(ROOT, 'client');
@@ -107,6 +109,17 @@ async function handleRoast(req, res) {
   // Who speaks? The page can pick a character, or leave it on "auto": the moment decides (crash -> announcer...).
   const character = resolveCharacter(body.character, resolveType(ctx), session.lastCharacter);
   session.lastCharacter = character;
+  // Sound clips on: choose the clip that will play after the roast FIRST, so the roast can set it up.
+  // (Picked by tags, which takes no time; the roast adapts to the clip, not the other way round.)
+  let meme = null;
+  if (body.withMeme) {
+    const clip = rulePick(loadMemes().clips, { type: resolveType(ctx), level, recent: session.recentMemes });
+    if (clip) {
+      meme = publicClip(clip);
+      session.noteMeme(clip.id);
+      ctx.meme = meme;
+    }
+  }
   const r = await writeRoast(ctx, level, session, mode, character);
   const id = randomUUID();
   startSpeech(id, r.segments); // the voice starts NOW, in parallel with this response travelling to the browser
@@ -119,13 +132,50 @@ async function handleRoast(req, res) {
     segments: r.segments.map((seg) => ({ text: seg.text, character: who(seg.character) })),
     candidates: r.candidates, picked: r.picked, pickedBy: r.pickedBy, fellBackFrom: r.fellBackFrom || null,
     promptMs: r.promptMs, firstTokenMs: r.firstTokenMs, candMs: r.candMs, pickMs: r.pickMs, llmMs: r.llmMs,
-    model: LLM_MODEL,
+    model: LLM_MODEL, meme,
   });
+}
+
+// A sound clip AS the roast (no AI voice). Moments with words get the clip the model thinks fits best;
+// a scream, crash or silence gets one by its tags, instantly. Works even when the roast writer is down.
+async function handleMeme(req, res) {
+  if (!roastLimiter.hit(req.socket.remoteAddress)) {
+    return json(res, 429, { error: 'Slow down a little: too many roasts in the last minute.' });
+  }
+  const body = await readBody(req);
+  const clean = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const ctx = {
+    momentType: ACCEPTED_TYPES.has(body.momentType) ? body.momentType : 'typed',
+    moment: clean(body.moment, 200), transcript: clean(body.transcript, 700),
+  };
+  const level = Object.hasOwn(LEVELS, body.level) ? body.level : 'spicy';
+  const session = sessions.get(body.sessionId);
+  const type = resolveType(ctx);
+  const picked = await pickMeme(
+    { type, moment: ctx.moment, transcript: ctx.momentType === 'speech' ? ctx.transcript : '', level, recent: session.recentMemes },
+    { chat: OPENAI_KEY ? chatStream : null },
+  );
+  if (!picked) return json(res, 404, { error: 'No sound clips are set up. Run scripts/scan-memes.mjs first.' });
+  session.noteMeme(picked.clip.id);
+  json(res, 200, { id: randomUUID(), type, clip: publicClip(picked.clip), by: picked.by, pickMs: picked.ms });
+}
+
+// Serves a clip from your sounds folder, but only a file the catalogue knows and has enabled.
+async function serveMeme(res, name) {
+  const file = fileForRequest(loadMemes().clips, name);
+  if (!file) return json(res, 404, { error: 'Not found' });
+  try {
+    const data = await readFile(path.join(memesDir(), file));
+    res.writeHead(200, { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=3600' });
+    res.end(data);
+  } catch {
+    json(res, 404, { error: 'Not found' });
+  }
 }
 
 async function handleLog(req, res) {
   const body = await readBody(req);
-  const allowed = ['id', 'type', 'level', 'momentType', 'momentKind', 'moment', 'roast', 'picked', 'pickedBy', 'mode', 'character', 'partner', 'fellBackFrom',
+  const allowed = ['id', 'type', 'level', 'momentType', 'momentKind', 'moment', 'roast', 'picked', 'pickedBy', 'mode', 'character', 'partner', 'fellBackFrom', 'meme', 'memeTitle', 'memeBy', 'memeRole',
     'layered', 'detectMs', 'reactionMs', 'promptMs', 'firstTokenMs', 'candMs', 'pickMs', 'llmMs', 'voiceMs', 'roastStartMs',
     'firstSoundMs', 'laughScore'];
   const row = { ts: new Date().toISOString() };
@@ -189,11 +239,17 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/health') {
       return json(res, 200, {
         ok: true, authorized, openai: !!OPENAI_KEY, elevenlabs: !!ELEVEN_KEY, deepgram: !!DEEPGRAM_KEY,
-        model: LLM_MODEL, mode: defaultMode(),
+        model: LLM_MODEL, mode: defaultMode(), memes: usable(loadMemes().clips).length,
       });
     }
-    if (url.pathname.startsWith('/api/') && !authorized) {
+    if ((url.pathname.startsWith('/api/') || url.pathname.startsWith('/memes/')) && !authorized) {
       return json(res, 401, { error: 'Access code needed. Open the link your host sent you.' });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/meme') return await handleMeme(req, res);
+    if (req.method === 'GET' && url.pathname.startsWith('/memes/')) {
+      let name;
+      try { name = decodeURIComponent(url.pathname.slice('/memes/'.length)); } catch { return json(res, 400, { error: 'Bad name' }); }
+      return await serveMeme(res, name);
     }
     if (req.method === 'GET' && url.pathname === '/api/cast') return json(res, 200, { cast: publicCast(), byMoment: BY_MOMENT, partners: Object.fromEntries(CHARACTER_IDS.map((id) => [id, partnerOf(id)])) });
     if (req.method === 'POST' && url.pathname === '/api/warm') return json(res, 200, await warmUp());

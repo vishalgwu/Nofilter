@@ -54,6 +54,9 @@ export function analyze(rows, opts = {}) {
   const byCharacter = group(roasts, (r) => r.character || 'classic').sort(byAvgAsc);
   // Stage 2: do the sound layers (effects, a second voice, a sting) help? Older rows had one plain reaction.
   const bySound = group(roasts, (r) => (r.layered === true ? 'layered' : 'plain'));
+  // your sound clips, when the clip itself was the roast: which ones get laughs? (best first)
+  const byClip = group(roasts.filter((r) => r.meme && r.memeRole === 'roast'), (r) => r.memeTitle || r.meme)
+    .filter((g) => g.rated > 0).sort((a, b) => b.avg - a.avg);
   const byTester = group(roasts, (r) => r.tester).map((t) => ({
     ...t,
     sessions: new Set(roasts.filter((r) => r.tester === t.key).map((r) => r.session)).size,
@@ -80,7 +83,7 @@ export function analyze(rows, opts = {}) {
   return {
     roasts: roasts.length, rated: rated.length, unrated: roasts.length - rated.length,
     average, pctAtLeast2: rated.length ? Math.round((scores.filter((s) => s >= 2).length / rated.length) * 100) : null, dist,
-    byType, byLevel, byMode, byCharacter, bySound, byTester, speed, testers, sessions,
+    byType, byLevel, byMode, byCharacter, bySound, byClip, byTester, speed, testers, sessions,
     weakest: weakest && {
       ...weakest,
       worst: sorted.slice(0, 3).map((r) => ({ score: r.score, moment: r.moment, roast: r.roast })),

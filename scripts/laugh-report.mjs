@@ -52,6 +52,7 @@ md += table('By roast level', a.byLevel, 'level');
 md += table('By roast style', a.byMode, 'style');
 md += table('By voice (the cast vs the single Classic voice)', a.byCharacter, 'voice');
 md += table('By sound (layered = effects + a second voice + a sting; plain = one reaction)', a.bySound, 'sound');
+if (a.byClip.length) md += table('Your sound clips as roasts (best first; retire the ones at the bottom in humor/memes.json)', a.byClip, 'clip');
 md += `\n### By tester\n\n| tester | sessions | roasts | rated | avg laugh |\n| --- | --- | --- | --- | --- |\n`;
 for (const t of a.byTester) md += `| ${t.key} | ${t.sessions} | ${t.roasts} | ${t.rated} | ${fmt(t.avg)} |\n`;
 

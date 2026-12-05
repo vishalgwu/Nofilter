@@ -26,7 +26,7 @@
       <span class="brand-name">RoastCast</span>
     </a>
     <div class="nav-right">
-      <span class="pill pill-muted"><span class="mono">Stage 1</span><i></i>Day 8</span>
+      <span class="pill pill-muted"><span class="mono">Stage 1</span><i></i>Memes</span>
       <span class="status" id="status" data-state="checking" role="status" aria-live="polite">
         <span class="dot"></span><span id="statusText">Checking server</span>
       </span>
@@ -89,6 +89,16 @@
           <label><input type="radio" name="mode" value="self" checked><span>Best of 3</span></label>
           <label><input type="radio" name="mode" value="quick"><span>Quick</span></label>
           <label><input type="radio" name="mode" value="duet"><span>Duet</span></label>
+        </div>
+
+        <div id="memeBlock" hidden>
+          <div class="row-label row-gap"><span>Meme sounds</span><span class="muted" id="memeHint"></span></div>
+          <div class="seg" id="memeSeg" role="radiogroup" aria-label="Meme sounds" style="--n:3; --i:2">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <label><input type="radio" name="memes" value="off"><span>Off</span></label>
+            <label><input type="radio" name="memes" value="some"><span>Sometimes</span></label>
+            <label><input type="radio" name="memes" value="mostly" checked><span>Mostly</span></label>
+          </div>
         </div>
 
         <div class="listen-extra row-gap">
