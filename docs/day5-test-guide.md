@@ -27,6 +27,8 @@ The plan: **10 friends, 3 sessions each**, every roast scored 0 to 3 by the pers
 
 Built-in limits protect your bills: 20 roasts per minute and 5 open microphones at once (change them with `MAX_ROASTS_PER_MIN` and `MAX_MICS`). **Stop the tunnel and remove `ACCESS_CODE` when testing is over.** Do not post the link publicly.
 
+**Why not the live site?** The public demo (https://nofilter-5gsz.onrender.com/) also works with `?test=1`, but it does not suit a scored test. Render's disk is wiped on every deploy, so the laugh scores can be lost, and the daily budgets turn most roasts into free sound clips after 20 AI roasts per visitor. Use A or B, which keep the log in `data/timing-log.jsonl` on your computer.
+
 ## 3. The three sessions (about 10 minutes each)
 
 | Session | What the friend does | Why |

@@ -7,11 +7,11 @@ The day-by-day story of how RoastCast was built: what each day added, what was m
 
 RoastCast is a web app that listens to a player or streamer in real time and answers, within a few seconds, with a funny, well-timed roast spoken in a cast of different AI voices.
 
-> **Status:** Planning. The repository currently contains only the project plan ([RoastCast_Project_Plan.pdf](../RoastCast_Project_Plan.pdf)). Everything below describes the intended design, and all speed figures are planning targets, not measurements.
+> **Status:** Stages 1 and 2 are built, measured and live at https://nofilter-5gsz.onrender.com/. The friend laugh tests, the side-by-side voice test and Stage 3 are still to do; see [Plan vs. what is built](#plan-vs-what-is-built). The sections from "What success looks like" down are the original plan, kept for reference, so their speed figures are planning targets.
 
 ## Run it locally (Stage 1, Days 1-2)
 
-Requires Node.js 20.6 or newer.
+Requires Node.js 22.9 or newer.
 
 1. Copy `.env.example` to `.env` and fill in `OPENAI_API_KEY`, `ELEVENLABS_API_KEY` and `DEEPGRAM_API_KEY`.
 2. Install the one dependency (`ws`) and start the server:
@@ -119,9 +119,9 @@ A duet costs about 0.3 s more than Best of 3, entirely in the writing step (it w
 - **Cataloguing:** `node --env-file=.env scripts/scan-memes.mjs` measures every clip (length, loudness, silence at the start), transcribes it (Deepgram, or OpenAI as a fallback), and tags it with the model: a description, its vibe, the moments it fits (crash, scream, silence, lucky win, rage quit, panic, general), the roast levels, and whether it is safe for a stream. Duplicates are merged. The result is [humor/memes.json](../humor/memes.json), which you can edit by hand (`"enabled": false` retires a clip). Your audio files are never changed: each clip plays at its measured loudness, skips its leading silence, and is cut with a fade after 8 seconds. Run the script again after adding clips; only new ones are processed.
 - **Picking:** a scream, crash or silence gets a fitting clip by its tags, instantly. A moment with words (something typed or said) gets the clip the model judges the best answer to those words, and if the model is unavailable it falls back to the tags. Recent clips are not repeated.
 - **Mixing with AI roasts:** "Meme sounds" in the page sets how often a roast is a clip: *Mostly* (about 3 in 4, the default), *Sometimes* (about 1 in 3) or *Off*. When an AI roast does run, a fitting clip is chosen *first* and the writer is told about it, so the roast sets the clip up and matches its vibe; the clip then plays as the punchline instead of a sound effect. If the AI writer fails, a clip answers the moment instead of an error.
-- **Speed:** a clip roast starts in about 70-180 ms in the browser, against about 1.1 s for an AI roast.
+- **Speed:** a clip roast starts in a median of 92 ms in the browser (90th percentile 0.25 s, 10 logged clip roasts), against about 1.1 s for an AI roast.
 - **Safety:** clips with slurs, attacks on a person, sexual content, self-harm or strong swearing are disabled, with the reason recorded, and the catalogue never stores their words. The laugh report ranks your clips by laughs so the duds can be retired.
-- **The first catalogue (166 unique clips from 174 files)** was tagged by a review of every clip's name and transcript (the OpenAI key was being rejected, so the model could not tag them): 118 enabled, 23 disabled as unsafe, 25 disabled because they could not be identified without listening or are not a reaction (long songs, numbered files). The audio itself is not in the repository.
+- **The first catalogue (166 unique clips from 174 files)** was tagged by a review of every clip's name and transcript (the OpenAI key was being rejected, so the model could not tag them): 118 enabled, 23 disabled as unsafe, 25 disabled because they could not be identified without listening or are not a reaction (long songs, numbered files). Only the enabled clips' audio is committed (118 files); the disabled ones stay on your computer.
 
 To tune the humor, edit the guide or the examples and run `npm run eval`, which prints every candidate and the pick for a spread of moments. Real quality is measured with friends' laugh scores (Day 5), which the page logs to `data/timing-log.jsonl` with the candidates.
 
@@ -149,6 +149,62 @@ Sound-clip roasts cost nothing, and with "Meme sounds: Mostly" about 3 in 4 roas
 - **The free plan sleeps** after about 15 minutes without visitors; the first visit after that takes 30 to 60 seconds to wake it.
 - **The laugh log is temporary online:** Render's disk is wiped on every deploy, so run tester sessions locally if you want to keep the scores.
 - **Sound clips:** only the enabled clips in `sounds/` are in the repository (see `sounds/.gitignore`, which `scripts/scan-memes.mjs` rewrites); disabled ones stay on your computer.
+
+## Plan vs. what is built
+
+Checked item by item against [RoastCast_Project_Plan.pdf](../RoastCast_Project_Plan.pdf). ✅ done, 🟡 partly done or done differently, ⬜ not started.
+
+**Stage 1: funny roasts, fast**
+
+| Plan item | Status |
+| --- | --- |
+| Listening page, mic capture in ~100 ms chunks, streaming speech-to-text | ✅ Day 2 |
+| Moment detector: scream, crash, silence, speech | ✅ Day 2. Laughter is not detected separately. |
+| Roast levels Gentle, Spicy, Savage | ✅ |
+| Humor guide, 30 example roasts, joke shapes per moment type | ✅ Day 3 |
+| Three candidates and a pick step; 15-word cap | ✅ Day 3, made faster with self-pick on Day 4 |
+| Running jokes (session memory, callbacks) | ✅ Day 3 |
+| Fast lane reaction sound | ✅ Day 4, starts within milliseconds |
+| Warm connections, timing log, speed table | ✅ Day 4 |
+| Chunker (send the first phrase to the voice early) | 🟡 Replaced: roasts are 15 words at most, so the voice starts the moment the line exists. Streaming text into the voice was measured and was slower. |
+| Pre-written roasts during quiet moments | ⬜ Not needed so far: roasts already start in about 1 s, and meme clips in about 0.1 s. |
+| Friend tests (10 friends, 3 sessions), laugh scores | 🟡 The kit is built (tester mode, `npm run laughs`, [test guide](./day5-test-guide.md)); the sessions have not been run. |
+| **Done when:** laugh score ≥ 2/3 and 90% under 3 s | 🟡 Speed met (100% under 3 s). The laugh score is not measured yet. |
+
+**Stage 2: voice cast and sound mixing**
+
+| Plan item | Status |
+| --- | --- |
+| Four or five tuned character voices | ✅ Day 6: four characters plus Classic |
+| Voice per moment, character switch, voice picker | ✅ Day 6 |
+| Layered audio and mixer | ✅ Day 7, plus two-voice duets on Day 8 |
+| Sound bank tagged by mood | ✅ Day 7: 24 effects, 14 interjections, plus 118 meme clips |
+| Stream overlay link (OBS browser source) | ⬜ No overlay view yet, and the page has not been tried inside OBS. |
+| Side-by-side voice test with people | ⬜ The laugh report's *By voice* and *By sound* tables are ready for it. |
+| **Done when:** testers prefer the cast, and layered roasts start in under 3 s | 🟡 Speed met (100% under 3 s). The preference test is not run. |
+
+**Stage 3: fine-tune and re-check speed**
+
+| Plan item | Status |
+| --- | --- |
+| Training set from laugh-scored roasts, fine-tuned small model, comparison | ⬜ Waits for the friend tests (`npm run laughs -- --winners` collects the score-3 roasts). |
+| Cost per hour of use | ⬜ Not tracked. Per-roast cost is estimated in [render.yaml](../render.yaml). |
+
+**Product and launch**
+
+| Plan item | Status |
+| --- | --- |
+| A live link anyone can open | ✅ https://nofilter-5gsz.onrender.com/, protected by daily budgets |
+| Share: save the last 30 seconds as a clip with captions | ⬜ |
+| 30–60 second demo video | ⬜ |
+| Write-up with the speed table | ✅ [README](../README.md), the speed tables and this log. Laugh scores and the Stage 3 comparison will follow. |
+| Chrome extension | ⬜ Planned for after Stage 3 |
+
+**What is left, in order:** run the friend tests → the side-by-side voice test → record the demo video → Stage 3 (fine-tune and compare) → clip sharing.
+
+---
+
+*The rest of this file is the original plan, kept for reference.*
 
 ## What success looks like
 
