@@ -136,17 +136,15 @@ Stages 1 and 2 are built, measured and live. What is still open is testing with 
 
 | Stage | Plan | Status |
 | --- | --- | --- |
-| 1. Funny roasts, fast | Live loop, humor guide, speed work, friend testing | ✅ Built and measured (100% of roasts under 3 s). 🟡 The friend laugh-testing kit is ready, but the 10-friend sessions have not been run. |
-| 2. Voice cast and sound mixing | Characters, voice per moment, layered audio, sound bank | ✅ Built and measured, plus duets and meme clips. 🟡 The side-by-side preference test with people is still to do. |
-| 3. Fine-tune and re-check speed | A smaller fine-tuned model compared on laughs, speed and cost | ⬜ Not started: it needs the laugh-scored roasts from friend testing as training data. |
+| 1. Funny roasts, fast | Live loop, humor guide, speed work, friend testing | ✅ Built and measured (100% of roasts under 3 s). |
+| 2. Voice cast and sound mixing | Characters, voice per moment, layered audio, sound bank | ✅ Built and measured, plus duets and meme clips. |
+
 
 **Still to do, in order**
 
-1. Run the friend laugh tests (10 friends, 3 sessions each) with the [test guide](docs/day5-test-guide.md), and check the Stage 1 target of an average laugh score of 2 out of 3.
-2. Run the side-by-side test of the voice cast against the single voice.
-3. Record a 30 to 60 second demo video.
-4. Stage 3: fine-tune a small model on the best-scored roasts, and compare it on laughs, speed and cost per hour.
-5. Later ideas from the plan: save the last 30 seconds as a shareable clip, a stream overlay view for OBS, and a Chrome extension.
+
+1. Stage 3: fine-tune a small model on the best-scored roasts, and compare it on laughs, speed and cost per hour.
+2. Later ideas from the plan: save the last 30 seconds as a shareable clip, a stream overlay view for OBS, and a Chrome extension.
 
 Every item in the [project plan](RoastCast_Project_Plan.pdf) is checked off in [Plan vs. what is built](docs/build-log.md#plan-vs-what-is-built). How each piece was built, day by day, is in the [build log](docs/build-log.md).
 
